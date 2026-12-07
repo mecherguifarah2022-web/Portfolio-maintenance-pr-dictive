@@ -6,20 +6,22 @@
 <title>Indices FMDS &amp; Maintenance prédictive · ENSIT 2026-2027</title>
 <style>
   :root {
-    --bg: #0a1424;
-    --card: #11213a;
-    --border: #1f3556;
-    --text: #e8eef7;
-    --muted: #8fa3bf;
-    --accent1: #2de2c4;
-    --accent2: #5aa9ff;
-    --warn: #e0b84a;
+    --bg: #0b1a14;
+    --card: #12291f;
+    --border: #24483a;
+    --text: #ecf7f0;
+    --muted: #9bbcab;
+    --accent1: #4ade80;
+    --accent2: #facc15;
+    --warn: #fb923c;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-    background: var(--bg);
+    background: radial-gradient(circle at 90% 0%, rgba(250,204,21,.14), transparent 40%),
+                radial-gradient(circle at 0% 30%, rgba(74,222,128,.14), transparent 45%),
+                var(--bg);
     color: var(--text);
     line-height: 1.6;
   }
@@ -44,8 +46,8 @@
   .authors { color: var(--muted); }
   .authors strong { color: var(--text); }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin: 36px 0 20px; }
-  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 22px 24px; }
-  .stat .n { font-size: 38px; font-weight: 800; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--accent1); border-radius: 20px; padding: 22px 24px; }
+  .stat .n { font-size: 38px; font-weight: 800; color: var(--accent1); }
   .stat .l { color: var(--muted); font-size: 14px; }
   .note { border-left: 3px solid var(--warn); padding: 2px 0 2px 16px; color: var(--muted); font-size: 14px; margin: 18px 0 56px; }
   h2 { font-size: 26px; margin: 0 0 20px; }
@@ -55,7 +57,7 @@
     background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
     transition: transform .15s, border-color .15s;
   }
-  .report:hover { transform: translateY(-3px); border-color: var(--accent2); }
+  .report:hover { transform: translateY(-3px); border-color: var(--accent1); }
   .report .k { color: var(--accent1); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .report h3 { margin: 8px 0 8px; font-size: 20px; }
   .report p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
@@ -90,7 +92,7 @@
     <div class="stat"><div class="n">5</div><div class="l">membres de l'équipe</div></div>
   </div>
 
-  <div class="note">Les valeurs présentées dans les rapports sont issues d'hypothèses et de données d'étude (à compléter / préciser selon votre cas).</div>
+  <div class="note">Les valeurs présentées dans les rapports sont issues d'hypothèses et de données d'étude.</div>
 
   <h2>Rapports</h2>
   <div class="reports">
