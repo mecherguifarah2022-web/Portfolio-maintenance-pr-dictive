@@ -9,7 +9,7 @@ Indices des FMDS & Maintenance prédictive
 - [FMDS d'une batterie de stockage](FMDS_batterie%20de%20stockage.pdf)
 
 ## Équipe
--Mechergui Farah
+- Mechergui Farah
 - Mechergui Ameni
 - Boubaker Ranim 
 - Rebah Youssef
