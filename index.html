@@ -41,8 +41,7 @@
   <div>
     <a href="#">Accueil</a>
     <a href="#rapports">Rapports</a>
-    <a href="#apercus">Images</a>
-    <a href="#sommaire">Sommaire</a>
+       
     <a href="#equipe">Équipe</a>
   </div>
 </nav>
@@ -76,7 +75,41 @@
     <div class="carte"><img src="apercu2.png" alt="Batterie lithium-ion"><p>Batterie lithium-ion</p></div>
     <div class="carte"><img src="apercu3.png" alt="Batterie de stockage"><p>Batterie de stockage</p></div>
   </div>
-
+  <h2 id="dashboard">Notre tableau de bord FMDS</h2>
+  <div class="carte">
+    <p>Modèle exponentiel (taux de défaillance constant). Entrez les valeurs de votre système, en heures.</p>
+    <p>
+      <label>MTBF <input id="mtbf" type="number" min="1" value="1000"></label>
+      <label>MTTR <input id="mttr" type="number" min="0.1" value="10"></label>
+      <label>Durée t <input id="duree" type="number" min="0" value="500"></label>
+    </p>
+    <div class="grille" id="resultats"></div>
+    <h3>Fiabilité R(t), de 0 à 2 × MTBF</h3>
+    <svg viewBox="0 0 400 160" style="width:100%">
+      <path d="M10 10 V150 H390" fill="none" stroke="gray"/>
+      <polyline id="courbe" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+    </svg>
+  </div>
+  <script>
+    function calculer() {
+      const v = id => Number(document.getElementById(id).value);
+      const mtbf = v("mtbf"), mttr = v("mttr"), t = v("duree");
+      if (mtbf <= 0 || mttr <= 0 || t < 0) return;
+      const res = [
+        ["Taux de défaillance λ (1/h)", (1 / mtbf).toExponential(2)],
+        ["Disponibilité", (100 * mtbf / (mtbf + mttr)).toFixed(2) + " %"],
+        ["Fiabilité R(t)", (100 * Math.exp(-t / mtbf)).toFixed(1) + " %"],
+        ["Maintenabilité M(t)", (100 * (1 - Math.exp(-t / mttr))).toFixed(1) + " %"]
+      ];
+      document.getElementById("resultats").innerHTML =
+        res.map(r => `<div class="carte stat"><b>${r[1]}</b>${r[0]}</div>`).join("");
+      let points = "";
+      for (let i = 0; i <= 50; i++) points += `${10 + i * 7.6},${150 - 140 * Math.exp(-i / 25)} `;
+      document.getElementById("courbe").setAttribute("points", points);
+    }
+    document.querySelectorAll("#mtbf, #mttr, #duree").forEach(e => e.addEventListener("input", calculer));
+    calculer();
+  </script>
   <h2 id="sommaire">Sommaire du portfolio</h2>
   <table>
     <tr><th>Section</th><th>Responsable</th></tr>
