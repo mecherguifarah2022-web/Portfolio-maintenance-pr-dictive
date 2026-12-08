@@ -52,13 +52,14 @@ section:last-of-type{padding-bottom:80px}
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:30px}
 .proj{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}
 .proj:hover{transform:translateY(-3px)}
-.thumb{position:relative;height:190px;background:#f6e7fb;border-bottom:1px solid var(--line)}
-.thumb iframe{width:100%;height:100%;border:0;pointer-events:none}
-.body{padding:22px 26px 26px;display:flex;flex-direction:column;flex:1}
-.tag{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:6px}
-.body h3{font-size:1.35rem;margin-bottom:10px}
+.thumb{height:210px;background:#fff;padding:26px 24px 0;display:flex;justify-content:center;align-items:flex-start}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.body{padding:18px 26px 22px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.body h3{font-family:"Segoe UI",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:1.15rem;margin-bottom:12px}
 .body p{color:var(--muted);font-size:.94rem;flex:1}
-.go{margin-top:18px;font-weight:700;color:var(--accent);font-size:.92rem}
+.go{font-weight:600;color:var(--accent)}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 
 /* FMDS & démarche */
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:30px}
@@ -99,13 +100,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <main>
 <div class="hero" id="accueil">
   <div class="wrap">
-    <p class="team-line"><b>Équipe :</b> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz</p>
+    <p class="team-line"><b>Équipe :</b> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Rebah Youssef</p>
     <h1>Indices <span class="accent">FMDS</span> et maintenance prédictive</h1>
     <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. L'objectif est de comprendre comment ces équipements tombent en panne, et comment le détecter à temps.</p>
     <div class="stats">
       <div class="card stat"><b>3</b><span>systèmes étudiés</span></div>
       <div class="card stat"><b>3</b><span>rapports PDF à consulter</span></div>
-      <div class="card stat"><b>4</b><span>membres dans l'équipe</span></div>
+      <div class="card stat"><b>5</b><span>membres dans l'équipe</span></div>
     </div>
   </div>
 </div>
@@ -116,30 +117,30 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <p class="lead">Chaque rapport suit la même logique : décrire le système, repérer ses défaillances, puis mesurer leur effet sur le service rendu. Cliquez sur une carte pour ouvrir le PDF complet.</p>
     <div class="projects">
       <a class="card proj" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf">
-        <div class="thumb"><iframe src="FMDS%20d'un%20syst%C3%A8me%20PV.pdf#toolbar=0&navpanes=0&view=FitH" title="Aperçu du rapport PV" loading="lazy"></iframe></div>
+        <div class="thumb"><img src="apercu-pv.png" alt="Courbes de durée de vie du système photovoltaïque" loading="lazy"></div>
         <div class="body">
           <span class="tag">Projet 1 · Photovoltaïque</span>
-          <h3>FMDS d'un système PV</h3>
-          <p>Une installation solaire réunit des modules, un onduleur, des câbles et des protections. Le rapport examine chaque élément, ses causes de panne (échauffement, ombrage, vieillissement) et leur effet sur la production d'énergie.</p>
-          <span class="go">Ouvrir le rapport ↗</span>
+          <h3>FMDS d'un système photovoltaïque</h3>
+          <p>Fiabilité des onduleurs, disponibilité et remplacement préventif.</p>
+          <div class="foot"><span>Farah · Ameni</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
       <a class="card proj" href="FMDS_Batterie_Lithium_ion.pdf">
-        <div class="thumb"><iframe src="FMDS_Batterie_Lithium_ion.pdf#toolbar=0&navpanes=0&view=FitH" title="Aperçu du rapport lithium-ion" loading="lazy"></iframe></div>
+        <div class="thumb"><img src="apercu-liion.png" alt="Fiabilité et risque cumulé d'une batterie Li-ion" loading="lazy"></div>
         <div class="body">
-          <span class="tag">Projet 2 · Batterie lithium-ion</span>
-          <h3>FMDS d'une batterie Li-ion</h3>
-          <p>Cette technologie offre une forte densité d'énergie mais demande une surveillance rigoureuse. Le rapport analyse l'usure des cellules, les risques thermiques et le rôle du système de gestion de la batterie.</p>
-          <span class="go">Ouvrir le rapport ↗</span>
+          <span class="tag">Projet 2 · Batteries Li-ion</span>
+          <h3>Fiabilité et RUL d'une batterie Li-ion</h3>
+          <p>Données NASA, loi de Weibull et durée de vie résiduelle.</p>
+          <div class="foot"><span>Aziz</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
-      <a class="card proj" href="FMDS_batterie%20de%20stockage.pdf">
-        <div class="thumb"><iframe src="FMDS_batterie%20de%20stockage.pdf#toolbar=0&navpanes=0&view=FitH" title="Aperçu du rapport batterie de stockage" loading="lazy"></iframe></div>
+      <a class="card proj" href="FMDS_batterie_de_stockage.pdf">
+        <div class="thumb"><img src="apercu-stockage.png" alt="Durée de vie simulée du système de stockage" loading="lazy"></div>
         <div class="body">
           <span class="tag">Projet 3 · Stockage</span>
-          <h3>FMDS d'une batterie de stockage</h3>
-          <p>Les batteries de stockage lissent la production et alimentent le réseau en cas de besoin. Le rapport étudie leur fiabilité dans la durée, leur entretien et leur disponibilité en service.</p>
-          <span class="go">Ouvrir le rapport ↗</span>
+          <h3>Défaillance d'un système de stockage</h3>
+          <p>Simulation de batteries, détection d'anomalie et maintenance.</p>
+          <div class="foot"><span>Ranim · Youssef</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
     </div>
@@ -181,6 +182,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="card person"><div class="av">MF</div><b>Mechergui Farah</b><span>Génie électrique · ENSIT</span></div>
       <div class="card person"><div class="av">MA</div><b>Mechergui Ameni</b><span>Génie électrique · ENSIT</span></div>
       <div class="card person"><div class="av">CA</div><b>Chihi Aziz</b><span>Génie électrique · ENSIT</span></div>
+      <div class="card person"><div class="av">RY</div><b>Rebah Youssef</b><span>Génie électrique · ENSIT</span></div>
     </div>
   </div>
 </section>
