@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indices FMDS &amp; Maintenance prédictive · ENSIT 2026-2027</title>
 <style>
-         :root { --bg:#ffe4ec; --card:#fff7f9; --border:#f9b8cd; --text:#4a0d28; --muted:#7d3a56; --accent2:#c2185b; }
-   { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .menu { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 18px 5%; background: var(--bg); border-bottom: 1px solid var(--border); }
-  .menu div { display: flex; flex-wrap: wrap; gap: 26px; }
-  .menu a { text-decoration: none; color: var(--muted); }
-  .menu a:hover { color: var(--accent2); }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 60px; }
-  h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; margin: 0 0 16px; }
-  h1 span { color: var(--accent2); }
-  h2 { font-size: 28px; margin: 56px 0 20px; }
-  .lead, p { color: var(--muted); }
-  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-  .carte { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
-  .stat b { display: block; font-size: 38px; color: var(--accent2); }
-  a.carte { text-decoration: none; color: inherit; transition: .15s; }
-  a.carte:hover { transform: translateY(-3px); border-color: var(--accent2); }
-  a.carte span { color: var(--accent2); font-weight: 600; }
-  .vedette { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-bottom: 18px; }
-  .vedette img { flex: 2 1 400px; min-width: 0; width: 100%; border-radius: 12px; }
-  .vedette div { flex: 1 1 250px; }
-  .carte img { max-width: 100%; border-radius: 12px; }
-  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-  th { background: var(--accent1); color: #fff; }
-  footer { margin-top: 60px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 18px; }
+  :root { --bg:#fdf0f8; --card:#ffffff; --border:#ecc9ec; --text:#4a2c5e; --muted:#76598a; --accent1:#e7b6e8; --accent2:#9b4fb0; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
+  body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  h1,h2,h3 { color:#5b2a72; }
+  .carte { box-shadow:0 8px 24px rgba(155,79,176,.12); }
+  .stat { background:linear-gradient(135deg,#ffd9ea,#e4d6ff); }
+  .menu { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; padding:18px 5%; background:var(--bg); border-bottom:1px solid var(--border); }
+  .menu div { display:flex; flex-wrap:wrap; gap:24px; }
+  a { color:var(--accent2); text-decoration:none; }
+  .menu a { color:var(--muted); }
+  .wrap { max-width:1180px; margin:auto; padding:48px 24px 60px; }
+  h1 { font-size:clamp(34px,6vw,58px); line-height:1.1; margin:0 0 16px; }
+  h1 span { color:var(--accent2); }
+  h2 { font-size:28px; margin:56px 0 20px; }
+  p { color:var(--muted); }
+  .grille { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:22px; }
+  .carte { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; }
+  .stat b { display:block; font-size:38px; color:var(--accent2); }
+  .projet { display:flex; flex-direction:column; overflow:hidden; padding:0; transition:.2s; }
+  .projet:hover { transform:translateY(-6px); border-color:var(--accent2); }
+  .projet img { width:100%; height:200px; object-fit:contain; background:#fff; padding:8px; }
+  .texte { padding:22px; display:flex; flex-direction:column; flex:1; }
+  .texte small { color:var(--accent2); font-weight:700; }
+  .bas { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-top:auto; border-top:1px solid var(--border); padding-top:14px; color:var(--muted); }
+  input { width:110px; margin-right:12px; padding:6px; border-radius:8px; border:1px solid var(--border); }
+  footer { margin-top:60px; color:var(--muted); font-size:13px; border-top:1px solid var(--border); padding-top:18px; }
 </style>
 </head>
 <body>
@@ -40,8 +40,6 @@
   <strong>⚡ Portfolio FMDS · ENSIT</strong>
   <div>
  <a href="#">Accueil</a>
-<a href="#rapports">Rapports</a>
- <a href="#apercus">Images</a>
 <a href="#projets">Projets</a>
 <a href="#demarche">Démarche</a>
 <a href="#dashboard">Tableau de bord</a>
@@ -49,6 +47,7 @@
   </div>
 </nav>
 <div class="wrap">
+  <p><b>Équipe :</b> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Dab Mohamed</p>
   <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
   <p class="lead">Études de fiabilité, maintenabilité, disponibilité et sécurité d'un système photovoltaïque et de batteries.</p>
 
@@ -57,33 +56,26 @@
     <div class="carte stat"><b>3</b>rapports PDF</div>
     <div class="carte stat"><b>5</b>membres de l'équipe</div>
   </div>
-<h2 id="equipe">Équipe</h2>
+
+  <h2 id="projets">Nos trois projets</h2>
   <div class="grille">
-    <div class="carte">Mechergui Farah</div>
-    <div class="carte">Mechergui Ameni</div>
-    <div class="carte">Boubaker Ranim</div>
-    <div class="carte">Rebah Youssef</div>
-    <div class="carte">Aziz Chihi</div>
-  </div>
-  <h2 id="rapports">Rapports</h2>
-  <div class="grille">
-    <a class="carte" href="FMDS d'un système PV.pdf"><h3>Système photovoltaïque</h3><span>Ouvrir le PDF →</span></a>
-    <a class="carte" href="FMDS_Batterie_Lithium_ion.pdf"><h3>Batterie lithium-ion</h3><span>Ouvrir le PDF →</span></a>
-    <a class="carte" href="FMDS_batterie de stockage.pdf"><h3>Batterie de stockage</h3><span>Ouvrir le PDF →</span></a>
+    <article class="carte projet">
+      <img src="apercu1.png" alt="FMDS d'un système photovoltaïque">
+      <div class="texte"><small>PROJET 1 · PHOTOVOLTAÏQUE</small><h3>FMDS d'un système photovoltaïque</h3><p>Fiabilité des onduleurs, disponibilité et remplacement préventif.</p>
+        <div class="bas"><span>Farah · Ameni</span><a href="FMDS d'un système PV.pdf">Voir le projet ↗</a></div></div>
+    </article>
+    <article class="carte projet">
+      <img src="apercu2.png" alt="Fiabilité et RUL d'une batterie Li-ion">
+      <div class="texte"><small>PROJET 2 · BATTERIES LI-ION</small><h3>Fiabilité et RUL d'une batterie Li-ion</h3><p>Données NASA, loi de Weibull et durée de vie résiduelle.</p>
+        <div class="bas"><span>Aziz</span><a href="FMDS_Batterie_Lithium_ion.pdf">Voir le projet ↗</a></div></div>
+    </article>
+    <article class="carte projet">
+      <img src="apercu3.png" alt="Défaillance d'un système de stockage">
+      <div class="texte"><small>PROJET 3 · STOCKAGE</small><h3>Défaillance d'un système de stockage</h3><p>Simulation de batteries, détection d'anomalie et maintenance.</p>
+        <div class="bas"><span>Ranim · Youssef</span><a href="FMDS_batterie de stockage.pdf">Voir le projet ↗</a></div></div>
+    </article>
   </div>
 
-  <h2 id="apercus">Nos résultats FMDS en images</h2>
-  <div class="carte vedette">
-    <img src="apercu1.png" alt="Résultats du système PV">
-    <div>
-      <h3>Système photovoltaïque</h3>
-      <p>Principaux résultats de notre étude FMDS.</p>
-    </div>
-  </div>
-  <div class="grille">
-    <div class="carte"><img src="apercu2.png" alt="Batterie lithium-ion"><p>Batterie lithium-ion</p></div>
-    <div class="carte"><img src="apercu3.png" alt="Batterie de stockage"><p>Batterie de stockage</p></div>
-  </div>
   <h2 id="dashboard">Notre tableau de bord FMDS</h2>
   <div class="carte">
     <p>Modèle exponentiel (taux de défaillance constant). Entrez les valeurs de votre système, en heures.</p>
@@ -119,30 +111,15 @@
     document.querySelectorAll("#mtbf, #mttr, #duree").forEach(e => e.addEventListener("input", calculer));
     calculer();
   </script>
-      <h2 id="projets">Explorer les 3 projets</h2>
+      <h2 id="equipe">Équipe</h2>
   <div class="grille">
-    <div class="carte">
-      <small style="color:var(--accent2); font-weight:700;">PROJET 1  FARAH &amp;  AMENI</small>
-      <h3>Système photovoltaïque</h3>
-      <p>Étude FMDS d'un système PV.</p>
-      <a href="FMDS d'un système PV.pdf" style="color:var(--accent2);">Découvrir le projet ↗</a>
-    </div>
-    <div class="carte">
-      <small style="color:var(--accent2); font-weight:700;">PROJET 2 · AZIZ</small>
-      <h3>Batterie lithium-ion</h3>
-      <p>Étude FMDS d'une batterie lithium-ion.</p>
-      <a href="FMDS_Batterie_Lithium_ion.pdf" style="color:var(--accent2);">Découvrir le projet ↗</a>
-    </div>
-    <div class="carte">
-      <small style="color:var(--accent2); font-weight:700;">PROJET 3 · RANIM &amp; YOUSSEF</small>
-      <h3>Batterie de stockage</h3>
-      <p>Étude FMDS d'une batterie de stockage.</p>
-      <a href="FMDS_batterie de stockage.pdf" style="color:var(--accent2);">Découvrir le projet ↗</a>
-    </div>
+    <div class="carte">Boubaker Ranim</div>
+    <div class="carte">Mechergui Farah</div>
+    <div class="carte">Mechergui Ameni</div>
+    <div class="carte">Chihi Aziz</div>
+    <div class="carte">Dab Mohamed</div>
   </div>
-  </div>
-  
-  
+
   <h2 id="demarche">Notre démarche</h2>
   <div class="grille">
     <div class="carte"><h3>01 · Comprendre</h3><p>Contexte, problématique, objectifs.</p></div>
