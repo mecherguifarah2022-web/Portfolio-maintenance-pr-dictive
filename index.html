@@ -29,4 +29,77 @@
   .vedette div { flex: 1 1 250px; }
   .carte img { max-width: 100%; border-radius: 12px; }
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; padding: 12px
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  th { background: var(--accent1); color: #fff; }
+  footer { margin-top: 60px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); padding-top: 18px; }
+</style>
+</head>
+<body>
+
+<nav class="menu">
+  <strong>⚡ Portfolio FMDS · ENSIT</strong>
+  <div>
+    <a href="#">Accueil</a>
+    <a href="#rapports">Rapports</a>
+    <a href="#apercus">Images</a>
+    <a href="#sommaire">Sommaire</a>
+    <a href="#equipe">Équipe</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
+  <p class="lead">Études de fiabilité, maintenabilité, disponibilité et sécurité d'un système photovoltaïque et de batteries.</p>
+
+  <div class="grille">
+    <div class="carte stat"><b>3</b>systèmes étudiés</div>
+    <div class="carte stat"><b>3</b>rapports PDF</div>
+    <div class="carte stat"><b>5</b>membres de l'équipe</div>
+  </div>
+
+  <h2 id="rapports">Rapports</h2>
+  <div class="grille">
+    <a class="carte" href="FMDS d'un système PV.pdf"><h3>Système photovoltaïque</h3><span>Ouvrir le PDF →</span></a>
+    <a class="carte" href="FMDS_Batterie_Lithium_ion.pdf"><h3>Batterie lithium-ion</h3><span>Ouvrir le PDF →</span></a>
+    <a class="carte" href="FMDS_batterie de stockage.pdf"><h3>Batterie de stockage</h3><span>Ouvrir le PDF →</span></a>
+  </div>
+
+  <h2 id="apercus">Nos résultats FMDS en images</h2>
+  <div class="carte vedette">
+    <img src="apercu1.png" alt="Résultats du système PV">
+    <div>
+      <h3>Système photovoltaïque</h3>
+      <p>Principaux résultats de notre étude FMDS.</p>
+    </div>
+  </div>
+  <div class="grille">
+    <div class="carte"><img src="apercu2.png" alt="Batterie lithium-ion"><p>Batterie lithium-ion</p></div>
+    <div class="carte"><img src="apercu3.png" alt="Batterie de stockage"><p>Batterie de stockage</p></div>
+  </div>
+
+  <h2 id="sommaire">Sommaire du portfolio</h2>
+  <table>
+    <tr><th>Section</th><th>Responsable</th></tr>
+    <tr><td>1. Généralités sur la maintenance industrielle</td><td>Mechergui Farah</td></tr>
+    <tr><td>2. Maintenance 4.0 et GMAO 4.0</td><td>Mechergui Ameni</td></tr>
+    <tr><td>3. Lean Maintenance</td><td>Boubaker Ranim</td></tr>
+    <tr><td>4. Maintenance prédictive</td><td>Rebah Youssef</td></tr>
+    <tr><td>5. Pronostic et PHM</td><td>Aziz Chihi</td></tr>
+    <tr><td>6. Management énergétique (ISO 50001)</td><td>Équipe</td></tr>
+    <tr><td>7. Conclusion et perspectives</td><td>Équipe</td></tr>
+    <tr><td>8. Annexes</td><td>Équipe</td></tr>
+  </table>
+
+  <h2 id="equipe">Équipe</h2>
+  <div class="grille">
+    <div class="carte">Mechergui Farah</div>
+    <div class="carte">Mechergui Ameni</div>
+    <div class="carte">Boubaker Ranim</div>
+    <div class="carte">Rebah Youssef</div>
+    <div class="carte">Aziz Chihi</div>
+  </div>
+
+  <footer>Les valeurs des rapports sont issues d'hypothèses et de données d'étude · ENSIT 2026-2027</footer>
+</div>
+</body>
+</html>
