@@ -208,7 +208,57 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     </div>
   </div>
 </section>
-
+<section id="resultats-detail">
+  <style>
+    .onglets{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+    .onglets button{padding:11px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--title);font:inherit;cursor:pointer}
+    .onglets button.actif{background:var(--accent);color:#fff}
+    .tableau{overflow-x:auto;padding:12px 20px;margin-top:30px}
+    .tableau table{width:100%;border-collapse:collapse}
+    .tableau th,.tableau td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  </style>
+  <div class="wrap">
+    <h2>Résultats détaillés</h2>
+    <p class="lead" id="legende"></p>
+    <div class="card tableau"><table id="table-res"></table></div>
+    <div class="onglets" id="onglets"></div>
+    <div class="grid4">
+      <div class="card box"><span class="tag">Fiabilité Li-ion</span><h3>Weibull : β = 3,7</h3><p>β supérieur à 1 : le taux de défaillance augmente avec l'usure.</p></div>
+      <div class="card box"><span class="tag">Stockage simulé</span><h3>Disponibilité : 99,96 %</h3><p>Avec un MTTR de 6,2 h sur 40 interventions simulées.</p></div>
+      <div class="card box"><span class="tag">Limites</span><h3>Classification : 72,3 %</h3><p>Précision sur l'état des cellules Li-ion à 24 °C. Les résultats restent indicatifs.</p></div>
+    </div>
+  </div>
+  <script>
+  (() => {
+    const donnees = [
+      ["Seuil de fin de vie", "Li-ion à 24 °C : effet du seuil de fin de vie.",
+        [["Seuil","Pannes","MTBF direct (cycles)","MTBF Weibull (cycles)","β"],
+         ["80 %","4","67","68","5,3"],["75 %","4","93","93","4,6"],["70 % (retenu)","3","166","129","3,7"],["65 %","2","301","160","12,6"]]],
+      ["MTTR et disponibilité", "Li-ion : effet de la durée de réparation (hypothèse).",
+        [["MTTR (h)","Disponibilité"],["0,5","99,92 %"],["1","99,84 %"],["2 (référence)","99,68 %"],["4","99,36 %"],["8","98,73 %"],["24","96,30 %"]]],
+      ["Température", "Li-ion : comparaison 24 °C et 4 °C (fin de vie à 70 % de la capacité initiale).",
+        [["Température","MTBF direct (cycles)","MTBF Weibull (cycles)","β","Disponibilité"],
+         ["24 °C","282","157","4,9","99,8 %"],["4 °C","38,5","39","3,5","98,8 %"]]],
+      ["Système de stockage", "Fiabilité du système complet (données simulées).",
+        [["Durée","Fiabilité R(t)"],["300 jours","74 %"],["500 jours","60 %"],["800 jours","34 %"]]]
+    ];
+    const barre = document.getElementById("onglets");
+    function afficher(i) {
+      document.getElementById("legende").textContent = donnees[i][1];
+      document.getElementById("table-res").innerHTML = donnees[i][2].map((ligne, n) =>
+        "<tr>" + ligne.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("");
+      [...barre.children].forEach((b, n) => b.classList.toggle("actif", n === i));
+    }
+    donnees.forEach((d, i) => {
+      const b = document.createElement("button");
+      b.textContent = d[0];
+      b.onclick = () => afficher(i);
+      barre.appendChild(b);
+    });
+    afficher(0);
+  })();
+  </script>
+</section>
 <section id="dashboard">
   <div class="wrap">
     <h2>Tableau de bord FMDS</h2>
