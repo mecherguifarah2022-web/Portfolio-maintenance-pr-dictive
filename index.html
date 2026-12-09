@@ -4,146 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio FMDS · ENSIT</title>
+<meta name="description" content="Indices FMDS et maintenance prédictive : études d'un système photovoltaïque et de batteries, ENSIT 2026-2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fceaf4;--card:#fff;--line:#f1cfe5;--title:#5b2a72;--accent:#a24fb5;--text:#3b1a50;--muted:#7a5a8c;--bolt:#f08a4b}
+:root{
+  --bg:#fceaf4; --card:#fff; --line:#f1cfe5; --title:#5b2a72; --accent:#a24fb5;
+  --text:#3b1a50; --muted:#7a5a8c; --bolt:#f08a4b;
+}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:62px}
-body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.65}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.65}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:var(--title);line-height:1.12}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;color:var(--title);line-height:1.12}
 h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:14px}
 .accent{color:var(--accent)}
 .lead{color:var(--muted);max-width:42em}
-header{position:sticky;top:0;z-index:10;background:rgba(252,234,244,.94);border-bottom:1px solid var(--line)}
+
+/* en-tête */
+header{position:sticky;top:0;z-index:10;background:rgba(252,234,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
-.brand{font-weight:700;color:var(--title);white-space:nowrap}
+.brand{font-weight:700;display:flex;align-items:center;gap:10px;color:var(--title)}
 .brand i{color:var(--bolt);font-style:normal}
-nav{display:flex;gap:22px;font-size:.92rem;color:var(--muted);overflow-x:auto;white-space:nowrap}
+nav{display:flex;gap:26px;font-size:.95rem;color:var(--muted)}
 nav a:hover{color:var(--accent)}
-.hero{padding:70px 0 56px}
+
+/* accueil : rayures douces façon papier peint */
+.hero{padding:70px 0 56px;background:transparent}
 .team-line{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.team-line b{color:var(--title)}
 .hero h1{font-size:clamp(2.6rem,7vw,4.6rem);margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:34px}
+.hero p.lead{font-size:1.05rem}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:34px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 10px 28px rgba(162,79,181,.1)}
 .stat{padding:26px 28px}
 .stat b{display:block;font-size:2.4rem;color:var(--accent);line-height:1.1}
-.note{margin-top:24px;padding-left:18px;border-left:3px solid var(--bolt);color:var(--muted);font-size:.93rem}
+.stat span{color:var(--text)}
+
 section{padding:72px 0 0}
 section:last-of-type{padding-bottom:80px}
+
+/* projets */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:30px}
 .proj{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}
-.proj:hover{transform:translateY(-5px)}
-.thumb{height:210px;border-bottom:1px solid var(--line);padding:20px 24px 0}
-.thumb img{max-width:100%;max-height:100%;display:block;margin:auto}
-.thumb svg{width:100%;height:100%;max-width:none}
+.proj:hover{transform:translateY(-3px)}
+.thumb{height:210px;background:#fff;padding:26px 24px 0;display:flex;justify-content:center;align-items:flex-start}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .body{padding:18px 26px 22px;display:flex;flex-direction:column;flex:1}
-.tag{font-size:.74rem;font-weight:800;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.tag{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
 .body h3{font-family:"Segoe UI",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:1.15rem;margin-bottom:12px}
 .body p{color:var(--muted);font-size:.94rem;flex:1}
-.src{color:var(--muted);margin-top:16px}
-.res{list-style:none;padding:0;margin-top:6px;font-size:.9rem}
-.res li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
-.res b{color:var(--title);white-space:nowrap}
-.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.thumb.chart{height:auto;display:block;padding:18px 20px 6px}
+.thumb.chart svg{width:100%;height:auto;display:block}
+.res{margin-bottom:16px}.res small{display:block;color:var(--muted);font-size:.85rem;margin-bottom:4px}
+.res dl{margin:0}.res dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.res dt{color:var(--text)}.res dd{margin:0;font-weight:700;color:var(--title)}
 .go{font-weight:600;color:var(--accent)}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+
+/* FMDS & démarche */
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:30px}
 .box{padding:24px 26px}
+.box .k{width:40px;height:40px;border-radius:12px;background:#f6e1fb;color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
 .box h3{font-size:1.2rem;margin-bottom:8px}
 .box p{color:var(--muted);font-size:.93rem}
-.onglets{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.onglets button{padding:11px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--title);font:inherit;cursor:pointer}
-.onglets button.actif{background:var(--accent);color:#fff}
-.tableau{overflow-x:auto;padding:12px 20px;margin-top:30px}
-.tableau table{width:100%;border-collapse:collapse}
-.tableau th,.tableau td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
-.champs{display:flex;flex-wrap:wrap;gap:18px}
-.champs input{display:block;width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;font:inherit}
-#resultats{margin:22px 0}
-#resultats .card{padding:18px 22px;background:var(--bg)}
-#resultats b{display:block;font-size:1.7rem;color:var(--accent)}
-svg{width:100%;max-width:640px;display:block}
-.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px;padding:0;list-style-position:inside}
-.plan li{padding:18px 22px}
-.haut,.bas{position:fixed;right:18px;bottom:70px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.3rem}
-.bas{bottom:18px}
-footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+.step .n{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.2rem;color:var(--accent);line-height:1;margin-bottom:10px}
+
+/* équipe */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:30px}
+.person{padding:22px}
+.av{width:42px;height:42px;border-radius:12px;background:#f6e1fb;color:var(--accent);display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+.person b{display:block;color:var(--title)}
+.person span{color:var(--muted);font-size:.85rem}
+
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
+
+@media(max-width:760px){nav{gap:14px;font-size:.85rem;overflow-x:auto}.hero{padding:48px 0 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj{transition:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#accueil"><i>⚡</i> Portfolio FMDS</a>
-    <nav>
+    <a class="brand" href="#accueil"><i>⚡</i> Portfolio FMDS · ENSIT</a>
+    <nav aria-label="Navigation principale">
       <a href="#accueil">Accueil</a>
       <a href="#projets">Projets</a>
-      <a href="#resultats-detail">Résultats</a>
-      <a href="#dashboard">Tableau de bord</a>
-      <a href="#sommaire">Sommaire</a>
+      <a href="#fmds">FMDS</a>
+      <a href="#demarche">Démarche</a>
       <a href="#equipe">Équipe</a>
     </nav>
   </div>
 </header>
 
+<main>
 <div class="hero" id="accueil">
   <div class="wrap">
     <p class="team-line"><b>Équipe :</b> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Rebah Youssef</p>
     <h1>Indices <span class="accent">FMDS</span> et maintenance prédictive</h1>
-    <p class="lead">Nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et des batteries.</p>
+    <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. L'objectif est de comprendre comment ces équipements tombent en panne, et comment le détecter à temps.</p>
     <div class="stats">
-      <div class="card stat"><b>3</b>systèmes étudiés</div>
-      <div class="card stat"><b>30</b>batteries simulées (stockage)</div>
-      <div class="card stat"><b>4</b>cellules NASA analysées à 24 °C</div>
-      <div class="card stat"><b>4</b>dimensions FMDS</div>
+      <div class="card stat"><b>3</b><span>systèmes étudiés</span></div>
+      <div class="card stat"><b>3</b><span>rapports PDF à consulter</span></div>
+      <div class="card stat"><b>5</b><span>membres dans l'équipe</span></div>
     </div>
-    <p class="note">Les résultats du stockage proviennent d'une simulation et ceux du Li-ion de quelques cellules d'essai : ils sont indicatifs.</p>
   </div>
 </div>
 
 <section id="projets">
   <div class="wrap">
     <h2>Nos trois projets</h2>
+    <p class="lead">Chaque rapport suit la même logique : décrire le système, repérer ses défaillances, puis mesurer leur effet sur le service rendu. Cliquez sur une carte pour ouvrir le PDF complet.</p>
     <div class="projects">
       <a class="card proj" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf">
-        <div class="thumb"><img src="apercu-pv.png" alt="Système photovoltaïque" onerror="this.parentElement.style.display='none'"></div>
+        <div class="thumb"><img src="apercu1.png" alt="Courbes de durée de vie du système photovoltaïque" loading="lazy"></div>
         <div class="body">
           <span class="tag">Projet 1 · Photovoltaïque</span>
           <h3>FMDS d'un système photovoltaïque</h3>
-          <p>Fiabilité des onduleurs, disponibilité et remplacement préventif.</p>
+          <p>La courbe compare la proportion en panne d'un onduleur, du parc d'onduleurs et du système complet (données simulées). Le système dure en moyenne 3,1 ans, contre 13,7 ans pour un onduleur seul. Disponibilité : 99,97 %. Remplacer les onduleurs vers 7,7 ans réduit le coût d'environ 33 %.</p>
           <div class="foot"><span>Farah · Ameni</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
       <a class="card proj" href="FMDS_Batterie_Lithium_ion.pdf">
-        <div class="thumb" data-eta="143" data-beta="3.7" data-max="250" data-titre="Fiabilité R(t) · cellule Li-ion à 24 °C"></div>
+        <div class="thumb"><img src="apercu2.png" alt="Fiabilité et risque cumulé d'une batterie Li-ion" loading="lazy"></div>
         <div class="body">
           <span class="tag">Projet 2 · Batteries Li-ion</span>
           <h3>Fiabilité et RUL d'une batterie Li-ion</h3>
-          <p>Données NASA, loi de Weibull et durée de vie résiduelle.</p>
-          <small class="src">Résultats à 24 °C, fin de vie à 70 %</small>
-          <ul class="res">
-            <li><span>MTBF (Weibull)</span><b>129 cycles</b></li>
-            <li><span>Forme β</span><b>3,7</b></li>
-            <li><span>Disponibilité (MTTR 2 h)</span><b>99,7 %</b></li>
-            <li><span>Erreur moyenne sur la RUL</span><b>7,3 cycles</b></li>
-          </ul>
+          <p>Les courbes montrent la fiabilité des batteries (Kaplan-Meier, Nelson-Aalen, Weibull) et le hasard cumulé, à partir des données NASA à 24 °C. MTBF : 166 cycles, β = 3,7 (usure). Disponibilité : 99,7 %. Erreur moyenne sur la durée de vie restante : 7,3 cycles.</p>
           <div class="foot"><span>Aziz</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
-      <a class="card proj" href="FMDS_batterie%20de%20stockage.pdf">
-        <div class="thumb" data-eta="1093" data-beta="6.34" data-max="1500" data-titre="Fiabilité R(t) · batterie seule (simulation)"></div>
+      <a class="card proj" href="FMDS_batterie_de_stockage.pdf">
+        <div class="thumb"><img src="apercu3.png" alt="Fiabilité du système de stockage" loading="lazy"></div>
         <div class="body">
           <span class="tag">Projet 3 · Stockage</span>
           <h3>Défaillance d'un système de stockage</h3>
-          <p>Simulation de batteries, détection d'anomalie et maintenance.</p>
-          <small class="src">Résultats sur données simulées</small>
-          <ul class="res">
-            <li><span>MTTF du système</span><b>578 jours</b></li>
-            <li><span>MTTR</span><b>6,2 h</b></li>
-            <li><span>Disponibilité</span><b>99,96 %</b></li>
-            <li><span>Remplacement optimal</span><b>675 cycles</b></li>
-          </ul>
+          <p>La courbe montre la fiabilité R(t) du système complet au fil des jours (données simulées) : 74 % à 300 jours, 60 % à 500 jours et 34 % à 800 jours. MTTF d'une batterie : 1017 cycles, β = 6,34. Le système dure en moyenne 578 jours. Disponibilité : 99,96 %. Remplacer vers 675 cycles réduit le coût d'environ 64 %.</p>
           <div class="foot"><span>Ranim · Youssef</span><span class="go">Voir le projet ↗</span></div>
         </div>
       </a>
@@ -151,168 +152,48 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-a
   </div>
 </section>
 
-<section id="resultats-detail">
-  <style>
-    .onglets{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-    .onglets button{padding:11px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--title);font:inherit;cursor:pointer}
-    .onglets button.actif{background:var(--accent);color:#fff}
-    .tableau{overflow-x:auto;padding:12px 20px;margin-top:30px}
-    .tableau table{width:100%;border-collapse:collapse}
-    .tableau th,.tableau td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
-  </style>
+<section id="fmds">
   <div class="wrap">
-    <h2>Résultats détaillés</h2>
-    <p class="lead" id="legende"></p>
-    <div class="card tableau"><table id="table-res"></table></div>
-    <div class="onglets" id="onglets"></div>
+    <h2>La FMDS, c'est quoi ?</h2>
+    <p class="lead">Quatre notions qui permettent de juger si un équipement fonctionnera longtemps, sans danger et avec un entretien simple.</p>
     <div class="grid4">
-      <div class="card box"><span class="tag">Fiabilité Li-ion</span><h3>Weibull : β = 3,7</h3><p>β supérieur à 1 : le taux de défaillance augmente avec l'usure.</p></div>
-      <div class="card box"><span class="tag">Stockage simulé</span><h3>Disponibilité : 99,96 %</h3><p>Avec un MTTR de 6,2 h sur 40 interventions simulées.</p></div>
-      <div class="card box"><span class="tag">Limites</span><h3>Classification : 72,3 %</h3><p>Précision sur l'état des cellules Li-ion à 24 °C. Les résultats restent indicatifs.</p></div>
-    </div>
-  </div>
-  <script>
-  (() => {
-    const donnees = [
-      ["Seuil de fin de vie", "Li-ion à 24 °C : effet du seuil de fin de vie.",
-        [["Seuil","Pannes","MTBF direct (cycles)","MTBF Weibull (cycles)","β"],
-         ["80 %","4","67","68","5,3"],["75 %","4","93","93","4,6"],["70 % (retenu)","3","166","129","3,7"],["65 %","2","301","160","12,6"]]],
-      ["MTTR et disponibilité", "Li-ion : effet de la durée de réparation (hypothèse).",
-        [["MTTR (h)","Disponibilité"],["0,5","99,92 %"],["1","99,84 %"],["2 (référence)","99,68 %"],["4","99,36 %"],["8","98,73 %"],["24","96,30 %"]]],
-      ["Température", "Li-ion : comparaison 24 °C et 4 °C (fin de vie à 70 % de la capacité initiale).",
-        [["Température","MTBF direct (cycles)","MTBF Weibull (cycles)","β","Disponibilité"],
-         ["24 °C","282","157","4,9","99,8 %"],["4 °C","38,5","39","3,5","98,8 %"]]],
-      ["Système de stockage", "Fiabilité du système complet (données simulées).",
-        [["Durée","Fiabilité R(t)"],["300 jours","74 %"],["500 jours","60 %"],["800 jours","34 %"]]]
-    ];
-    const barre = document.getElementById("onglets");
-    function afficher(i) {
-      document.getElementById("legende").textContent = donnees[i][1];
-      document.getElementById("table-res").innerHTML = donnees[i][2].map((ligne, n) =>
-        "<tr>" + ligne.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("");
-      [...barre.children].forEach((b, n) => b.classList.toggle("actif", n === i));
-    }
-    donnees.forEach((d, i) => {
-      const b = document.createElement("button");
-      b.textContent = d[0];
-      b.onclick = () => afficher(i);
-      barre.appendChild(b);
-    });
-    afficher(0);
-  })();
-  </script>
-</section>
-
-<section id="dashboard">
-  <div class="wrap">
-    <h2>Tableau de bord FMDS</h2>
-    <p class="lead">Modèle exponentiel. Les valeurs affichées au départ sont des exemples, en heures.</p>
-    <div class="card box">
-      <div class="champs">
-        <label>MTBF (h)<input id="mtbf" type="number" value="1000"></label>
-        <label>MTTR (h)<input id="mttr" type="number" value="10"></label>
-        <label>Durée t (h)<input id="duree" type="number" value="500"></label>
-      </div>
-      <div class="grid4" id="resultats"></div>
-      <h3>Fiabilité R(t), de 0 à 2 × MTBF</h3>
-      <svg viewBox="0 0 400 160">
-        <path d="M10 5 V150 H395" fill="none" stroke="#c9a8d6"/>
-        <polyline id="courbe" fill="none" stroke="#a24fb5" stroke-width="3"/>
-      </svg>
+      <div class="card box"><div class="k">F</div><h3>Fiabilité</h3><p>La probabilité que l'équipement fonctionne sans panne pendant une durée donnée.</p></div>
+      <div class="card box"><div class="k">M</div><h3>Maintenabilité</h3><p>La facilité et la rapidité avec lesquelles on peut l'entretenir ou le réparer.</p></div>
+      <div class="card box"><div class="k">D</div><h3>Disponibilité</h3><p>La part du temps où il est réellement prêt à rendre le service attendu.</p></div>
+      <div class="card box"><div class="k">S</div><h3>Sécurité</h3><p>L'absence de risque pour les personnes, les biens et l'environnement.</p></div>
     </div>
   </div>
 </section>
 
-<section id="sommaire">
+<section id="demarche">
   <div class="wrap">
-    <h2>Sommaire du portfolio</h2>
-    <ol class="plan">
-      <li class="card">Généralités sur la maintenance industrielle</li>
-      <li class="card">Maintenance 4.0 et GMAO 4.0</li>
-      <li class="card">Lean Maintenance</li>
-      <li class="card">Maintenance prédictive</li>
-      <li class="card">Pronostic et PHM</li>
-      <li class="card">Management énergétique (ISO 50001)</li>
-      <li class="card">Conclusion et perspectives</li>
-      <li class="card">Annexes</li>
-    </ol>
+    <h2>Notre démarche</h2>
+    <p class="lead">La maintenance prédictive consiste à suivre l'état réel d'un équipement (température, tension, courant) pour décider quand intervenir, au lieu d'attendre la panne. Notre travail la prépare en quatre étapes.</p>
+    <div class="grid4">
+      <div class="card box step"><div class="n">1</div><h3>Décrire le système</h3><p>Découper l'équipement en sous-ensembles et préciser ses conditions d'utilisation.</p></div>
+      <div class="card box step"><div class="n">2</div><h3>Repérer les défaillances</h3><p>Lister les modes de panne, leurs causes et leurs effets.</p></div>
+      <div class="card box step"><div class="n">3</div><h3>Évaluer la FMDS</h3><p>Estimer la fiabilité, la maintenabilité, la disponibilité et la sécurité.</p></div>
+      <div class="card box step"><div class="n">4</div><h3>Choisir quoi surveiller</h3><p>Retenir les mesures qui annoncent une dégradation pour planifier l'entretien.</p></div>
+    </div>
   </div>
 </section>
 
 <section id="equipe">
   <div class="wrap">
     <h2>L'équipe</h2>
-    <div class="grid4">
-      <div class="card box">Boubaker Ranim</div>
-      <div class="card box">Mechergui Farah</div>
-      <div class="card box">Mechergui Ameni</div>
-      <div class="card box">Chihi Aziz</div>
-      <div class="card box">Rebah Youssef</div>
+    <p class="lead">Les trois rapports ont été préparés en commun, puis relus ensemble pour garder une méthode cohérente.</p>
+    <div class="people">
+      <div class="card person"><div class="av">BR</div><b>Boubaker Ranim</b><span>Génie électrique · ENSIT</span></div>
+      <div class="card person"><div class="av">MF</div><b>Mechergui Farah</b><span>Génie électrique · ENSIT</span></div>
+      <div class="card person"><div class="av">MA</div><b>Mechergui Ameni</b><span>Génie électrique · ENSIT</span></div>
+      <div class="card person"><div class="av">CA</div><b>Chihi Aziz</b><span>Génie électrique · ENSIT</span></div>
+      <div class="card person"><div class="av">RY</div><b>Rebah Youssef</b><span>Génie électrique · ENSIT</span></div>
     </div>
   </div>
 </section>
+</main>
 
-<footer id="fin">Portfolio FMDS · Génie électrique · ENSIT 2026–2027</footer>
-<a class="haut" href="#accueil">↑</a>
-<a class="bas" href="#fin">↓</a>
+<footer>Portfolio FMDS · Génie électrique · ENSIT 2026–2027</footer>
 
-<script>
-// tableau de bord
-function calculer(){
-  const v = id => Number(document.getElementById(id).value);
-  const f = v("mtbf"), r = v("mttr"), t = v("duree");
-  if (f <= 0 || r <= 0 || t < 0) return;
-  const res = [
-    ["Disponibilité", (100 * f / (f + r)).toFixed(2) + " %"],
-    ["Fiabilité R(t)", (100 * Math.exp(-t / f)).toFixed(1) + " %"],
-    ["Maintenabilité M(t)", (100 * (1 - Math.exp(-t / r))).toFixed(1) + " %"]
-  ];
-  document.getElementById("resultats").innerHTML =
-    res.map(x => `<div class="card"><b>${x[1]}</b>${x[0]}</div>`).join("");
-  let pts = "";
-  for (let i = 0; i <= 50; i++) pts += `${10 + i * 7.6},${150 - 140 * Math.exp(-i / 25)} `;
-  document.getElementById("courbe").setAttribute("points", pts);
-}
-["mtbf","mttr","duree"].forEach(id => document.getElementById(id).addEventListener("input", calculer));
-calculer();
-
-// courbes des projets
-document.querySelectorAll(".thumb[data-eta]").forEach(d => {
-  const {eta, beta, max, titre} = d.dataset;
-  let pts = "", reperes = "";
-  for (let i = 0; i <= 100; i++) pts += `${44 + i * 2.68},${150 - 128 * Math.exp(-((i * max / 100 / eta) ** beta))} `;
-  [0, 50, 100].forEach(p => reperes += `<path d="M44 ${150 - 1.28 * p}H312" stroke="#f1cfe5"/><text x="38" y="${153 - 1.28 * p}" text-anchor="end">${p} %</text>`);
-  for (let i = 0; i <= 5; i++) reperes += `<text x="${44 + i * 53.6}" y="165" text-anchor="middle">${i * max / 5}</text>`;
-  d.innerHTML = `<svg viewBox="0 0 330 190" font-size="10" fill="#7a5a8c"><text x="44" y="12" font-weight="700">${titre}</text>${reperes}<polyline points="${pts}" fill="none" stroke="#a24fb5" stroke-width="2.5"/><text x="178" y="182" text-anchor="middle">Nombre de cycles</text></svg>`;
-});
-
-// onglets des résultats
-const donnees = [
-  ["Seuil de fin de vie", "Li-ion à 24 °C : effet du seuil de fin de vie.",
-    [["Seuil","Pannes","MTBF direct (cycles)","MTBF Weibull (cycles)","β"],
-     ["80 %","4","67","68","5,3"],["75 %","4","93","93","4,6"],["70 % (retenu)","3","166","129","3,7"],["65 %","2","301","160","12,6"]]],
-  ["MTTR et disponibilité", "Li-ion : effet de la durée de réparation (hypothèse).",
-    [["MTTR (h)","Disponibilité"],["0,5","99,92 %"],["1","99,84 %"],["2 (référence)","99,68 %"],["4","99,36 %"],["8","98,73 %"],["24","96,30 %"]]],
-  ["Température", "Li-ion : 24 °C et 4 °C (fin de vie à 70 % de la capacité initiale).",
-    [["Température","MTBF direct (cycles)","MTBF Weibull (cycles)","β","Disponibilité"],
-     ["24 °C","282","157","4,9","99,8 %"],["4 °C","38,5","39","3,5","98,8 %"]]],
-  ["Système de stockage", "Fiabilité du système complet (données simulées).",
-    [["Durée","Fiabilité R(t)"],["300 jours","74 %"],["500 jours","60 %"],["800 jours","34 %"]]]
-];
-const barre = document.getElementById("onglets");
-function afficher(i){
-  document.getElementById("legende").textContent = donnees[i][1];
-  document.getElementById("table-res").innerHTML = donnees[i][2].map((ligne, n) =>
-    "<tr>" + ligne.map(c => n ? `<td>${c}</td>` : `<th>${c}</th>`).join("") + "</tr>").join("");
-  [...barre.children].forEach((b, n) => b.classList.toggle("actif", n === i));
-}
-donnees.forEach((d, i) => {
-  const b = document.createElement("button");
-  b.textContent = d[0];
-  b.onclick = () => afficher(i);
-  barre.appendChild(b);
-});
-afficher(0);
-</script>
 </body>
 </html>
