@@ -88,7 +88,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </style>
 </head>
 <body>
-
+<script>
+const tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(t=>t.onclick=()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t.dataset.p);
+});
+</script>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#accueil"><i>⚡</i> Portfolio FMDS · ENSIT</a>
