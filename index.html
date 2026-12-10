@@ -1,24 +1,26 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio FMDS et maintenance prédictive — projets photovoltaïque et batteries réalisés à l'ENSIT.">
-  <title>ÉlectroLab — Portfolio FMDS · ENSIT</title>
+  <meta name="description" content="Indices FMDS et maintenance prédictive : études d'un système photovoltaïque et de batteries, ENSIT 2026-2027.">
+  <title>ÉlectroLab · Portfolio FMDS · ENSIT</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      color-scheme: dark;
       --bg: #07111d;
       --panel: #0e2030;
       --panel-light: #12283b;
       --line: #20394e;
+      --title: #edf6ff;
+      --accent: #59d9d3;
       --text: #edf6ff;
       --muted: #a4b5c7;
-      --accent: #59d9d3;
-      --accent-dark: #123f48;
       --warning: #ffc982;
-      --radius: 22px;
       --max-width: 1160px;
     }
 
@@ -29,7 +31,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 88px;
     }
 
     body {
@@ -37,7 +39,7 @@
         radial-gradient(ellipse at 50% 0%, #10283a 0, transparent 42%),
         var(--bg);
       color: var(--text);
-      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
       line-height: 1.65;
     }
 
@@ -55,23 +57,23 @@
       outline-offset: 4px;
     }
 
-    .container {
+    .wrap {
       width: min(var(--max-width), calc(100% - 40px));
-      margin-inline: auto;
+      margin: 0 auto;
     }
 
-    .site-header {
+    header {
       position: sticky;
       top: 0;
       z-index: 10;
       border-bottom: 1px solid rgba(164, 181, 199, 0.14);
-      background: rgba(7, 17, 29, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(7, 17, 29, 0.94);
+      backdrop-filter: blur(12px);
     }
 
-    .header-inner {
-      min-height: 76px;
+    .bar {
       display: flex;
+      min-height: 76px;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
@@ -81,6 +83,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      color: var(--title);
       font-weight: 800;
       letter-spacing: -0.03em;
     }
@@ -99,13 +102,13 @@
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .nav {
+    nav {
       display: flex;
       align-items: center;
       gap: 24px;
@@ -113,23 +116,23 @@
       font-size: 0.94rem;
     }
 
-    .nav a:hover {
+    nav a:hover {
       color: var(--accent);
     }
 
-    .nav .nav-button {
-      padding: 10px 15px;
+    .nav-cta {
+      padding: 9px 14px;
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 12px;
       color: var(--text);
     }
 
     .hero {
-      padding: 74px 0 48px;
+      padding: 66px 0 40px;
     }
 
     .eyebrow,
-    .label {
+    .tag {
       color: var(--accent);
       font-size: 0.76rem;
       font-weight: 800;
@@ -138,48 +141,51 @@
     }
 
     .hero h1 {
-      max-width: 850px;
+      max-width: 900px;
       margin: 12px 0 18px;
-      font-size: clamp(2.35rem, 6vw, 4.7rem);
+      color: var(--title);
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
       letter-spacing: -0.055em;
-      line-height: 1.04;
+      line-height: 1.05;
     }
 
     .hero h1 span {
       color: var(--accent);
     }
 
-    .hero-copy {
-      max-width: 740px;
+    .lead {
+      max-width: 760px;
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1.05rem;
     }
 
-    .team {
-      margin-top: 22px;
+    .team-line {
+      margin-top: 20px;
       color: var(--muted);
       font-size: 0.92rem;
     }
 
-    .team strong {
-      color: var(--text);
+    .team-line strong {
+      color: var(--title);
     }
 
-    .section {
-      padding: 32px 0 54px;
+    section {
+      padding: 34px 0 48px;
     }
 
     .section-heading {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .section-heading h2 {
-      margin-bottom: 7px;
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      margin: 5px 0 6px;
+      color: var(--title);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
       letter-spacing: -0.035em;
+      line-height: 1.15;
     }
 
-    .section-heading p {
+    .section-heading p:last-child {
       color: var(--muted);
     }
 
@@ -187,33 +193,28 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 24px 0;
+      margin: 22px 0;
     }
 
     .tab {
-      cursor: pointer;
       padding: 11px 16px;
       border: 1px solid var(--line);
       border-radius: 13px;
       background: var(--panel-light);
       color: var(--muted);
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
     .tab:hover {
-      transform: translateY(-1px);
-      color: var(--text);
+      color: var(--title);
     }
 
     .tab[aria-selected="true"] {
       border-color: transparent;
       background: var(--accent);
-      color: #06202a;
+      color: #07111d;
       font-weight: 800;
-    }
-
-    .panel[hidden] {
-      display: none;
     }
 
     .dashboard {
@@ -224,63 +225,58 @@
 
     .card {
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(18, 40, 59, 0.96), rgba(12, 29, 44, 0.96));
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.14);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #12283b, #0c1d2c);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
     }
 
-    .metric-card {
-      min-height: 225px;
-      padding: 27px;
+    .metric {
+      min-height: 205px;
+      padding: 25px;
     }
 
-    .metric-card h3 {
-      margin: 15px 0 11px;
-      font-size: 1.27rem;
-      letter-spacing: -0.02em;
+    .metric h3 {
+      margin: 13px 0 10px;
+      color: var(--title);
+      font-size: 1.45rem;
+      line-height: 1.25;
     }
 
-    .metric-card p {
+    .metric p:last-child {
       color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .metric-card .value {
-      color: var(--text);
-      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-      font-weight: 800;
-      line-height: 1.2;
+      font-size: 0.94rem;
     }
 
     .notice {
-      margin-top: 18px;
-      padding: 15px 18px;
-      border: 1px solid rgba(255, 201, 130, 0.3);
+      margin-top: 16px;
+      padding: 14px 17px;
+      border: 1px solid rgba(255, 201, 130, 0.28);
       border-radius: 14px;
       background: rgba(255, 201, 130, 0.07);
-      color: #e8d4b5;
+      color: #ead7ba;
       font-size: 0.9rem;
     }
 
-    .project-grid {
+    .projects {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+      margin-top: 22px;
     }
 
-    .project-card {
+    .proj {
       display: flex;
       overflow: hidden;
       flex-direction: column;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(89, 217, 211, 0.55);
+    .proj:hover {
+      transform: translateY(-3px);
+      border-color: rgba(89, 217, 211, 0.58);
     }
 
-    .project-image {
+    .thumb {
       display: grid;
       height: 210px;
       place-items: center;
@@ -289,66 +285,79 @@
       background: #0a1723;
     }
 
-    .project-image img {
+    .thumb img {
       display: block;
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
 
-    .project-content {
+    .body {
       display: flex;
       flex: 1;
       flex-direction: column;
-      padding: 22px;
+      padding: 21px;
     }
 
-    .project-content h3 {
-      margin: 8px 0 12px;
-      font-size: 1.2rem;
+    .body h3 {
+      margin: 8px 0 10px;
+      color: var(--title);
+      font-size: 1.16rem;
       line-height: 1.3;
     }
 
-    .project-content p {
+    .body p {
       flex: 1;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
-    .project-meta {
+    .foot {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 20px;
-      padding-top: 15px;
+      margin-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 0.88rem;
     }
 
-    .project-meta a {
+    .go {
       color: var(--accent);
-      font-weight: 750;
+      font-weight: 700;
     }
 
-    .glossary {
+    .grid4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
+      margin-top: 20px;
     }
 
-    .glossary-item {
+    .box {
       padding: 20px;
     }
 
-    .glossary-item h3 {
-      margin-bottom: 7px;
+    .box .letter {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 12px;
+      place-items: center;
+      border-radius: 12px;
+      background: #123f48;
       color: var(--accent);
-      font-size: 1rem;
+      font-weight: 800;
     }
 
-    .glossary-item p {
+    .box h3 {
+      margin-bottom: 6px;
+      color: var(--title);
+      font-size: 1.05rem;
+    }
+
+    .box p {
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -357,23 +366,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+      margin-top: 18px;
     }
 
     .person {
-      padding: 10px 14px;
+      padding: 9px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: var(--panel);
-      color: var(--muted);
-    }
-
-    .person strong {
-      color: var(--text);
+      color: var(--title);
+      font-size: 0.9rem;
     }
 
     footer {
-      margin-top: 20px;
-      padding: 28px 0;
+      padding: 26px 0;
       border-top: 1px solid var(--line);
       color: var(--muted);
       text-align: center;
@@ -382,28 +388,28 @@
 
     @media (max-width: 900px) {
       .dashboard,
-      .project-grid {
+      .projects {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .glossary {
+      .grid4 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 650px) {
-      .container {
-        width: min(100% - 28px, var(--max-width));
+      .wrap {
+        width: calc(100% - 28px);
       }
 
-      .header-inner {
+      .bar {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
-        padding: 14px 0;
+        padding: 12px 0;
       }
 
-      .nav {
+      nav {
         width: 100%;
         gap: 17px;
         overflow-x: auto;
@@ -411,26 +417,18 @@
         white-space: nowrap;
       }
 
-      .nav .nav-button {
-        padding: 7px 10px;
-      }
-
       .hero {
-        padding: 48px 0 30px;
+        padding-top: 44px;
       }
 
       .dashboard,
-      .project-grid,
-      .glossary {
+      .projects,
+      .grid4 {
         grid-template-columns: 1fr;
       }
 
-      .metric-card {
+      .metric {
         min-height: auto;
-      }
-
-      .section {
-        padding: 26px 0 38px;
       }
     }
 
@@ -449,171 +447,186 @@
 </head>
 
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#accueil" aria-label="ÉlectroLab, retour à l'accueil">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#accueil">
         <span class="brand-icon" aria-hidden="true">∿</span>
         <span>ÉlectroLab<small>Portfolio collectif · ENSIT</small></span>
       </a>
 
-      <nav class="nav" aria-label="Navigation principale">
+      <nav aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#projets">Projets</a>
         <a href="#equipe">Équipe</a>
-        <a class="nav-button" href="#tableau">Aperçus du tableau de bord ↓</a>
+        <a class="nav-cta" href="#tableau">Aperçus du tableau ↓</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero" id="accueil">
-      <div class="container">
+      <div class="wrap">
         <p class="eyebrow">Fiabilité · Maintenabilité · Disponibilité · Sécurité</p>
-        <h1>Comprendre la fiabilité des systèmes <span>énergétiques.</span></h1>
-        <p class="hero-copy">
-          Ce portfolio rassemble trois études FMDS portant sur un système photovoltaïque,
-          une batterie lithium-ion et un système de stockage. Il présente les résultats
-          principaux et les rapports détaillés de notre travail.
+        <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
+        <p class="lead">
+          Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité
+          et de sécurité sur un système photovoltaïque et deux types de batteries.
+          Découvrez les résultats et les rapports détaillés.
         </p>
-        <p class="team">
+        <p class="team-line">
           <strong>Équipe :</strong> Boubaker Ranim · Mechergui Farah · Mechergui Ameni ·
           Chihi Aziz · Rebah Youssef
         </p>
       </div>
     </section>
 
-    <section class="section" id="tableau">
-      <div class="container">
+    <section id="tableau">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">Tableau de bord</p>
-          <h2>Aperçus des résultats</h2>
-          <p>Sélectionnez un système pour consulter les indicateurs communiqués dans les rapports.</p>
+          <p class="eyebrow">Aperçu interactif</p>
+          <h2>Indicateurs des projets</h2>
+          <p>Sélectionnez un projet pour afficher quelques résultats clés.</p>
         </div>
 
-        <div class="tabs" role="tablist" aria-label="Choisir un projet">
-          <button class="tab" id="tab-pv" type="button" role="tab" aria-selected="true"
-                  aria-controls="panel-pv" data-panel="panel-pv">Photovoltaïque</button>
-          <button class="tab" id="tab-liion" type="button" role="tab" aria-selected="false"
-                  aria-controls="panel-liion" data-panel="panel-liion" tabindex="-1">Batterie Li-ion</button>
-          <button class="tab" id="tab-stockage" type="button" role="tab" aria-selected="false"
-                  aria-controls="panel-stockage" data-panel="panel-stockage" tabindex="-1">Batterie de stockage</button>
+        <div class="tabs" role="tablist" aria-label="Sélectionner un projet">
+          <button class="tab" id="tab-pv" type="button" role="tab"
+                  aria-selected="true" aria-controls="panel-pv" data-panel="panel-pv">
+            Photovoltaïque
+          </button>
+          <button class="tab" id="tab-liion" type="button" role="tab"
+                  aria-selected="false" aria-controls="panel-liion" data-panel="panel-liion" tabindex="-1">
+            Batterie Li-ion
+          </button>
+          <button class="tab" id="tab-stockage" type="button" role="tab"
+                  aria-selected="false" aria-controls="panel-stockage" data-panel="panel-stockage" tabindex="-1">
+            Batterie de stockage
+          </button>
         </div>
 
         <div class="panel" id="panel-pv" role="tabpanel" aria-labelledby="tab-pv">
           <div class="dashboard">
-            <article class="card metric-card">
-              <p class="label">Fiabilité · système PV</p>
-              <h3 class="value">3,1 ans</h3>
-              <p>Durée moyenne indiquée pour le système complet dans votre résumé. Vérifiez le nom exact de la mesure dans le rapport.</p>
+            <article class="card metric">
+              <p class="tag">Durée moyenne annoncée</p>
+              <h3>3,1 ans</h3>
+              <p>Valeur indiquée pour le système photovoltaïque complet. Vérifiez le nom exact de la mesure dans le rapport.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Disponibilité</p>
-              <h3 class="value">99,97 %</h3>
-              <p>Valeur communiquée pour le système photovoltaïque.</p>
+            <article class="card metric">
+              <p class="tag">Disponibilité</p>
+              <h3>99,97 %</h3>
+              <p>Disponibilité annoncée dans le résumé du projet.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Maintenance</p>
-              <h3 class="value">−33 % de coût</h3>
-              <p>Réduction estimée en remplaçant les onduleurs vers 7,7 ans, selon le résumé du projet.</p>
+            <article class="card metric">
+              <p class="tag">Stratégie de remplacement</p>
+              <h3>≈ 7,7 ans</h3>
+              <p>Le résumé estime une réduction de coût d’environ 33 % pour le remplacement des onduleurs à cet horizon.</p>
             </article>
           </div>
-          <p class="notice">Résultats à interpréter selon les hypothèses, données et conditions décrites dans le rapport PDF.</p>
+          <p class="notice">Consultez le rapport pour les hypothèses, la méthode de calcul et les conditions de simulation.</p>
         </div>
 
         <div class="panel" id="panel-liion" role="tabpanel" aria-labelledby="tab-liion" hidden>
           <div class="dashboard">
-            <article class="card metric-card">
-              <p class="label">Fiabilité · batterie Li-ion</p>
-              <h3 class="value">β = 3,7</h3>
-              <p>Paramètre de Weibull communiqué ; le rapport l’interprète comme un comportement d’usure.</p>
+            <article class="card metric">
+              <p class="tag">Modèle de Weibull</p>
+              <h3>β = 3,7</h3>
+              <p>Paramètre indiqué dans le résumé et interprété comme un comportement d’usure.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Durée de vie</p>
-              <h3 class="value">166 cycles</h3>
-              <p>MTBF indiqué dans votre résumé. Vérifiez que cette mesure et son unité sont définies ainsi dans le rapport.</p>
+            <article class="card metric">
+              <p class="tag">MTBF annoncé</p>
+              <h3>166 cycles</h3>
+              <p>Valeur et unité à confirmer dans le rapport technique.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Prédiction de durée restante</p>
-              <h3 class="value">7,3 cycles</h3>
+            <article class="card metric">
+              <p class="tag">Erreur moyenne RUL</p>
+              <h3>7,3 cycles</h3>
               <p>Erreur moyenne annoncée pour l’estimation de la durée de vie restante.</p>
             </article>
           </div>
-          <p class="notice">Les données sont présentées comme provenant de la NASA à 24 °C dans votre résumé. Consultez le rapport pour la référence exacte et les limites de l’analyse.</p>
+          <p class="notice">Le résumé mentionne des données NASA à 24 °C. Ajoutez la référence exacte du jeu de données dans le rapport ou sur cette page.</p>
         </div>
 
         <div class="panel" id="panel-stockage" role="tabpanel" aria-labelledby="tab-stockage" hidden>
           <div class="dashboard">
-            <article class="card metric-card">
-              <p class="label">Fiabilité à 300 jours</p>
-              <h3 class="value">74 %</h3>
-              <p>Fiabilité R(t) communiquée pour le système de stockage.</p>
+            <article class="card metric">
+              <p class="tag">Fiabilité à 300 jours</p>
+              <h3>74 %</h3>
+              <p>Valeur de R(t) communiquée pour le système de stockage.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Fiabilité à 800 jours</p>
-              <h3 class="value">34 %</h3>
-              <p>Valeur de R(t) indiquée dans le résumé du projet.</p>
+            <article class="card metric">
+              <p class="tag">Fiabilité à 800 jours</p>
+              <h3>34 %</h3>
+              <p>Valeur de R(t) communiquée pour le système de stockage.</p>
             </article>
-            <article class="card metric-card">
-              <p class="label">Maintenance</p>
-              <h3 class="value">−64 % de coût</h3>
-              <p>Réduction estimée en remplaçant vers 675 cycles, selon le résumé fourni.</p>
+            <article class="card metric">
+              <p class="tag">Remplacement préventif</p>
+              <h3>≈ 675 cycles</h3>
+              <p>Réduction de coût annoncée d’environ 64 %, selon le résumé du projet.</p>
             </article>
           </div>
-          <p class="notice">Le résumé combine des résultats en jours et en cycles. Gardez ces unités distinctes et vérifiez leur relation dans le rapport complet.</p>
+          <p class="notice">Les jours et les cycles sont des unités différentes : vérifiez leur correspondance et les hypothèses dans le rapport.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projets">
-      <div class="container">
+    <section id="projets">
+      <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">Études détaillées</p>
+          <p class="eyebrow">Rapports détaillés</p>
           <h2>Nos trois projets</h2>
-          <p>Ouvrez un rapport pour retrouver la méthode, les hypothèses et l’ensemble des résultats.</p>
+          <p>Consultez les PDF pour les données, la méthode et l’interprétation complète des résultats.</p>
         </div>
 
-        <div class="project-grid">
-          <article class="card project-card">
-            <div class="project-image">
-              <img src="apercu1.png" alt="Aperçu du rapport sur la fiabilité du système photovoltaïque" loading="lazy">
+        <div class="projects">
+          <article class="card proj">
+            <div class="thumb">
+              <img src="apercu1.png" alt="Aperçu des courbes de durée de vie du système photovoltaïque" loading="lazy">
             </div>
-            <div class="project-content">
-              <p class="label">Projet 1 · Photovoltaïque</p>
+            <div class="body">
+              <p class="tag">Projet 1 · Photovoltaïque</p>
               <h3>FMDS d’un système photovoltaïque</h3>
-              <p>Étude des défaillances d’un système PV, de ses onduleurs et de la disponibilité. Le résumé annonce une durée moyenne de 3,1 ans pour le système complet.</p>
-              <div class="project-meta">
+              <p>
+                Analyse des défaillances d’un onduleur, d’un parc d’onduleurs et du système complet.
+                Le résumé indique une disponibilité de 99,97 %.
+              </p>
+              <div class="foot">
                 <span>Farah · Ameni</span>
-                <a href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
+                <a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="card project-card">
-            <div class="project-image">
-              <img src="apercu2.png" alt="Aperçu des courbes de fiabilité de la batterie lithium-ion" loading="lazy">
+          <article class="card proj">
+            <div class="thumb">
+              <img src="apercu2.png" alt="Aperçu des analyses de fiabilité de la batterie lithium-ion" loading="lazy">
             </div>
-            <div class="project-content">
-              <p class="label">Projet 2 · Batterie Li-ion</p>
+            <div class="body">
+              <p class="tag">Projet 2 · Batterie Li-ion</p>
               <h3>Fiabilité et durée de vie restante</h3>
-              <p>Analyse de fiabilité et estimation de la durée de vie restante d’une batterie lithium-ion à partir des données décrites dans le rapport.</p>
-              <div class="project-meta">
+              <p>
+                Étude de fiabilité et estimation de la durée de vie restante à partir des données
+                décrites dans le rapport.
+              </p>
+              <div class="foot">
                 <span>Aziz</span>
-                <a href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
+                <a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="card project-card">
-            <div class="project-image">
+          <article class="card proj">
+            <div class="thumb">
               <img src="apercu3.png" alt="Aperçu de la fiabilité du système de stockage" loading="lazy">
             </div>
-            <div class="project-content">
-              <p class="label">Projet 3 · Stockage</p>
+            <div class="body">
+              <p class="tag">Projet 3 · Stockage</p>
               <h3>Défaillance d’un système de stockage</h3>
-              <p>Étude de la fiabilité du système au fil du temps et comparaison de stratégies de remplacement préventif.</p>
-              <div class="project-meta">
+              <p>
+                Analyse de la fiabilité du système au fil du temps et évaluation d’une stratégie
+                de remplacement préventif.
+              </p>
+              <div class="foot">
                 <span>Ranim · Youssef</span>
-                <a href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
+                <a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
               </div>
             </div>
           </article>
@@ -621,26 +634,32 @@
       </div>
     </section>
 
-    <section class="section" id="fmds">
-      <div class="container">
+    <section id="fmds">
+      <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">Glossaire</p>
-          <h2>Que signifie FMDS ?</h2>
+          <h2>La FMDS, c’est quoi ?</h2>
+          <p>Quatre notions pour évaluer le fonctionnement et la maintenance d’un équipement.</p>
         </div>
-        <div class="glossary">
-          <article class="card glossary-item">
+
+        <div class="grid4">
+          <article class="card box">
+            <div class="letter">F</div>
             <h3>Fiabilité</h3>
-            <p>Probabilité qu’un système fonctionne sans défaillance pendant une période donnée.</p>
+            <p>Probabilité qu’un équipement fonctionne sans panne pendant une durée donnée.</p>
           </article>
-          <article class="card glossary-item">
+          <article class="card box">
+            <div class="letter">M</div>
             <h3>Maintenabilité</h3>
-            <p>Facilité et rapidité avec lesquelles un équipement peut être réparé ou entretenu.</p>
+            <p>Facilité et rapidité avec lesquelles l’équipement peut être réparé ou entretenu.</p>
           </article>
-          <article class="card glossary-item">
+          <article class="card box">
+            <div class="letter">D</div>
             <h3>Disponibilité</h3>
-            <p>Part du temps pendant laquelle un système est apte à assurer le service prévu.</p>
+            <p>Part du temps durant laquelle l’équipement est prêt à rendre le service attendu.</p>
           </article>
-          <article class="card glossary-item">
+          <article class="card box">
+            <div class="letter">S</div>
             <h3>Sécurité</h3>
             <p>Maîtrise des risques pour les personnes, les biens et l’environnement.</p>
           </article>
@@ -648,33 +667,33 @@
       </div>
     </section>
 
-    <section class="section" id="equipe">
-      <div class="container">
+    <section id="equipe">
+      <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">ENSIT · Génie électrique</p>
-          <h2>Équipe du projet</h2>
+          <h2>L’équipe</h2>
+          <p>Portfolio collectif — année universitaire 2026–2027.</p>
         </div>
+
         <div class="people">
-          <span class="person"><strong>Boubaker Ranim</strong></span>
-          <span class="person"><strong>Mechergui Farah</strong></span>
-          <span class="person"><strong>Mechergui Ameni</strong></span>
-          <span class="person"><strong>Chihi Aziz</strong></span>
-          <span class="person"><strong>Rebah Youssef</strong></span>
+          <span class="person">Boubaker Ranim</span>
+          <span class="person">Mechergui Farah</span>
+          <span class="person">Mechergui Ameni</span>
+          <span class="person">Chihi Aziz</span>
+          <span class="person">Rebah Youssef</span>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">Portfolio FMDS · Génie électrique · ENSIT · 2026–2027</div>
+    <div class="wrap">Portfolio FMDS · Génie électrique · ENSIT · 2026–2027</div>
   </footer>
 
   <script>
     const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
 
-    function activateTab(tab, moveFocus = false) {
-      const selectedPanel = tab.dataset.panel;
-
+    function selectTab(tab, focus = false) {
       tabs.forEach((item) => {
         const selected = item === tab;
         item.setAttribute("aria-selected", String(selected));
@@ -682,17 +701,17 @@
       });
 
       document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
-        panel.hidden = panel.id !== selectedPanel;
+        panel.hidden = panel.id !== tab.dataset.panel;
       });
 
-      if (moveFocus) tab.focus();
+      if (focus) tab.focus();
     }
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("click", () => selectTab(tab));
 
       tab.addEventListener("keydown", (event) => {
-        let nextIndex = index;
+        let nextIndex;
 
         if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
         else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
@@ -701,7 +720,7 @@
         else return;
 
         event.preventDefault();
-        activateTab(tabs[nextIndex], true);
+        selectTab(tabs[nextIndex], true);
       });
     });
   </script>
