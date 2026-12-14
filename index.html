@@ -5,445 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Indices FMDS et maintenance prédictive : études d'un système photovoltaïque et de batteries, ENSIT 2026-2027.">
   <title>Électrique.Portfolio FMDS · ENSIT</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-
   <style>
-  :root {
-  --bg: #fdf2f8;            /* fond de la page */
-  --panel: #ffffff;         /* fond des cartes */
-  --panel-light: #fce7f3;   /* fonds secondaires */
-  --line: #f9a8d4;          /* bordures */
-  --title: #831843;         /* titres */
-  --text: #500724;          /* texte */
-  --muted: #9d174d;         /* texte secondaire */
-  --accent: #be185d;        /* liens et mots en couleur */
-  --accent-bright: #ec4899; /* décorations */
-  --on-accent: #ffffff;     /* texte sur fond accent */
-  --max-width: 1120px;
-}
-     {
-      box-sizing: border-box;
-      margin: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 88px;
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse at 50% 0%, #10283a 0, transparent 42%),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, "Segoe UI", system-ui, sans-serif;
-      line-height: 1.65;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    .wrap {
-      width: min(var(--max-width), calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(164, 181, 199, 0.14);
-      background: rgba(7, 17, 29, 0.94);
-      backdrop-filter: blur(12px);
-    }
-
-    .bar {
-      display: flex;
-      min-height: 76px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--title);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .brand-icon {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #87b8ff);
-      color: #07111d;
-      font-size: 1.35rem;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    .nav-cta {
-      padding: 9px 14px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-    }
-
-    .hero {
-      padding: 66px 0 40px;
-    }
-
-    .eyebrow,
-    .tag {
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      max-width: 900px;
-      margin: 12px 0 18px;
-      color: var(--title);
-      font-size: clamp(2.4rem, 6vw, 4.6rem);
-      letter-spacing: -0.055em;
-      line-height: 1.05;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-    }
-
-    .lead {
-      max-width: 760px;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .team-line {
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .team-line strong {
-      color: var(--title);
-    }
-
-    section {
-      padding: 34px 0 48px;
-    }
-
-    .section-heading {
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      margin: 5px 0 6px;
-      color: var(--title);
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      letter-spacing: -0.035em;
-      line-height: 1.15;
-    }
-
-    .section-heading p:last-child {
-      color: var(--muted);
-    }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0;
-    }
-
-    .tab {
-      padding: 11px 16px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: var(--panel-light);
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .tab:hover {
-      color: var(--title);
-    }
-
-    .tab[aria-selected="true"] {
-      border-color: transparent;
-      background: var(--accent);
-      color: #07111d;
-      font-weight: 800;
-    }
-
-    .dashboard {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: linear-gradient(145deg, #12283b, #0c1d2c);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
-    }
-
-    .metric {
-      min-height: 205px;
-      padding: 25px;
-    }
-
-    .metric h3 {
-      margin: 13px 0 10px;
-      color: var(--title);
-      font-size: 1.45rem;
-      line-height: 1.25;
-    }
-
-    .metric p:last-child {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .notice {
-      margin-top: 16px;
-      padding: 14px 17px;
-      border: 1px solid rgba(255, 201, 130, 0.28);
-      border-radius: 14px;
-      background: rgba(255, 201, 130, 0.07);
-      color: #ead7ba;
-      font-size: 0.9rem;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-
-    .proj {
-      display: flex;
-      overflow: hidden;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .proj:hover {
-      transform: translateY(-3px);
-      border-color: rgba(89, 217, 211, 0.58);
-    }
-
-    .thumb {
-      display: grid;
-      height: 210px;
-      place-items: center;
-      overflow: hidden;
-      padding: 18px;
-      background: #0a1723;
-    }
-
-    .thumb img {
-      display: block;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .body {
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      padding: 21px;
-    }
-
-    .body h3 {
-      margin: 8px 0 10px;
-      color: var(--title);
-      font-size: 1.16rem;
-      line-height: 1.3;
-    }
-
-    .body p {
-      flex: 1;
-      color: var(--muted);
-      font-size: 0.93rem;
-    }
-
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .go {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .grid4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .box {
-      padding: 20px;
-    }
-
-    .box .letter {
-      display: grid;
-      width: 38px;
-      height: 38px;
-      margin-bottom: 12px;
-      place-items: center;
-      border-radius: 12px;
-      background: #123f48;
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .box h3 {
-      margin-bottom: 6px;
-      color: var(--title);
-      font-size: 1.05rem;
-    }
-
-    .box p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .people {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .person {
-      padding: 9px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: var(--panel);
-      color: var(--title);
-      font-size: 0.9rem;
-    }
-
-    footer {
-      padding: 26px 0;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 900px) {
-      .dashboard,
-      .projects {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .grid4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 650px) {
-      .wrap {
-        width: calc(100% - 28px);
-      }
-
-      .bar {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px 0;
-      }
-
-      nav {
-        width: 100%;
-        gap: 17px;
-        overflow-x: auto;
-        padding-bottom: 3px;
-        white-space: nowrap;
-      }
-
-      .hero {
-        padding-top: 44px;
-      }
-
-      .dashboard,
-      .projects,
-      .grid4 {
-        grid-template-columns: 1fr;
-      }
-
-      .metric {
-        min-height: auto;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { background: radial-gradient(ellipse at 50% 0%, #fbcfe8 0, transparent 42%), #fdf2f8; color: #500724; font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #f9a8d4; background: rgba(253, 242, 248, 0.94); }
+    .bar { display: flex; flex-wrap: wrap; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #831843; font-weight: 800; }
+    .brand-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ec4899, #f9a8d4); font-size: 1.35rem; }
+    .brand small { display: block; color: #9d174d; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; color: #9d174d; }
+    .nav-cta { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 12px; }
+    .hero { padding: 66px 0 40px; }
+    .eyebrow, .tag { color: #be185d; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1, h2, h3 { color: #831843; line-height: 1.2; }
+    h1 { max-width: 900px; margin: 12px 0 18px; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -0.05em; }
+    h1 span { color: #be185d; }
+    h2 { margin: 5px 0 6px; font-size: clamp(1.75rem, 3vw, 2.35rem); }
+    h3 { margin: 8px 0 10px; }
+    p { color: #9d174d; }
+    .lead { max-width: 760px; }
+    .team-line { margin-top: 20px; }
+    section { padding: 34px 0 48px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+    .tab { padding: 11px 16px; border: 1px solid #f9a8d4; border-radius: 13px; background: #fce7f3; color: #9d174d; font: inherit; cursor: pointer; }
+    .tab[aria-selected="true"] { background: #be185d; color: #fff; font-weight: 800; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
+    .card { overflow: hidden; border: 1px solid #f9a8d4; border-radius: 22px; background: #fff; box-shadow: 0 16px 40px rgba(131, 24, 67, 0.10); }
+    .pad { padding: 22px; }
+    .notice { margin-top: 16px; padding: 14px 17px; border: 1px solid #f9a8d4; border-radius: 14px; background: #fce7f3; }
+    .thumb { display: grid; height: 210px; place-items: center; padding: 18px; background: #fce7f3; }
+    .thumb img { max-width: 100%; max-height: 174px; }
+    .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f9a8d4; color: #9d174d; }
+    .go { color: #be185d; font-weight: 700; }
+    .letter { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #fce7f3; color: #be185d; font-weight: 800; }
+    .people { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .person { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 999px; background: #fff; color: #831843; }
+    footer { padding: 26px 0; border-top: 1px solid #f9a8d4; color: #9d174d; text-align: center; }
   </style>
 </head>
 
@@ -454,7 +55,6 @@
         <span class="brand-icon" aria-hidden="true">∿</span>
         <span>Électrique<small>Portfolio numérique · ENSIT</small></span>
       </a>
-
       <nav aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
         <a href="#projets">Projets</a>
@@ -469,100 +69,46 @@
       <div class="wrap">
         <p class="eyebrow">Fiabilité · Maintenabilité · Disponibilité · Sécurité</p>
         <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
-        <p class="lead">
-          Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité
-          et de sécurité sur un système photovoltaïque et deux types de batteries.
-          Découvrez les résultats et les rapports détaillés.
-        </p>
-        <p class="team-line">
-          <strong>Équipe :</strong> Boubaker Ranim · Mechergui Farah · Mechergui Ameni ·
-          Chihi Aziz · Rebah Youssef
-        </p>
+        <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. Découvrez les résultats et les rapports détaillés.</p>
+        <p class="team-line"><strong>Équipe :</strong> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Rebah Youssef</p>
       </div>
     </section>
 
     <section id="tableau">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Aperçu interactif</p>
-          <h2>Indicateurs des projets</h2>
-          <p>Sélectionnez un projet pour afficher quelques résultats clés.</p>
-        </div>
+        <p class="eyebrow">Aperçu interactif</p>
+        <h2>Indicateurs des projets</h2>
+        <p>Sélectionnez un projet pour afficher quelques résultats clés.</p>
 
         <div class="tabs" role="tablist" aria-label="Sélectionner un projet">
-          <button class="tab" id="tab-pv" type="button" role="tab"
-                  aria-selected="true" aria-controls="panel-pv" data-panel="panel-pv">
-            Photovoltaïque
-          </button>
-          <button class="tab" id="tab-liion" type="button" role="tab"
-                  aria-selected="false" aria-controls="panel-liion" data-panel="panel-liion" tabindex="-1">
-            Batterie Li-ion
-          </button>
-          <button class="tab" id="tab-stockage" type="button" role="tab"
-                  aria-selected="false" aria-controls="panel-stockage" data-panel="panel-stockage" tabindex="-1">
-            Batterie de stockage
-          </button>
+          <button class="tab" type="button" role="tab" aria-selected="true" data-panel="panel-pv">Photovoltaïque</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-panel="panel-liion">Batterie Li-ion</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-panel="panel-stockage">Batterie de stockage</button>
         </div>
 
-        <div class="panel" id="panel-pv" role="tabpanel" aria-labelledby="tab-pv">
-          <div class="dashboard">
-            <article class="card metric">
-              <p class="tag">Durée moyenne annoncée</p>
-              <h3>3,1 ans</h3>
-              <p>Valeur indiquée pour le système photovoltaïque complet. Vérifiez le nom exact de la mesure dans le rapport.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">Disponibilité</p>
-              <h3>99,97 %</h3>
-              <p>Disponibilité annoncée dans le résumé du projet.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">Stratégie de remplacement</p>
-              <h3>≈ 7,7 ans</h3>
-              <p>Le résumé estime une réduction de coût d’environ 33 % pour le remplacement des onduleurs à cet horizon.</p>
-            </article>
+        <div id="panel-pv" role="tabpanel">
+          <div class="grid">
+            <article class="card pad"><p class="tag">Durée moyenne annoncée</p><h3>3,1 ans</h3><p>Valeur indiquée pour le système photovoltaïque complet. Vérifiez le nom exact de la mesure dans le rapport.</p></article>
+            <article class="card pad"><p class="tag">Disponibilité</p><h3>99,97 %</h3><p>Disponibilité annoncée dans le résumé du projet.</p></article>
+            <article class="card pad"><p class="tag">Stratégie de remplacement</p><h3>≈ 7,7 ans</h3><p>Le résumé estime une réduction de coût d’environ 33 % pour le remplacement des onduleurs à cet horizon.</p></article>
           </div>
           <p class="notice">Consultez le rapport pour les hypothèses, la méthode de calcul et les conditions de simulation.</p>
         </div>
 
-        <div class="panel" id="panel-liion" role="tabpanel" aria-labelledby="tab-liion" hidden>
-          <div class="dashboard">
-            <article class="card metric">
-              <p class="tag">Modèle de Weibull</p>
-              <h3>β = 3,7</h3>
-              <p>Paramètre indiqué dans le résumé et interprété comme un comportement d’usure.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">MTBF annoncé</p>
-              <h3>166 cycles</h3>
-              <p>Valeur et unité à confirmer dans le rapport technique.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">Erreur moyenne RUL</p>
-              <h3>7,3 cycles</h3>
-              <p>Erreur moyenne annoncée pour l’estimation de la durée de vie restante.</p>
-            </article>
+        <div id="panel-liion" role="tabpanel" hidden>
+          <div class="grid">
+            <article class="card pad"><p class="tag">Modèle de Weibull</p><h3>β = 3,7</h3><p>Paramètre indiqué dans le résumé et interprété comme un comportement d’usure.</p></article>
+            <article class="card pad"><p class="tag">MTBF annoncé</p><h3>166 cycles</h3><p>Valeur et unité à confirmer dans le rapport technique.</p></article>
+            <article class="card pad"><p class="tag">Erreur moyenne RUL</p><h3>7,3 cycles</h3><p>Erreur moyenne annoncée pour l’estimation de la durée de vie restante.</p></article>
           </div>
           <p class="notice">Le résumé mentionne des données NASA à 24 °C. Ajoutez la référence exacte du jeu de données dans le rapport ou sur cette page.</p>
         </div>
 
-        <div class="panel" id="panel-stockage" role="tabpanel" aria-labelledby="tab-stockage" hidden>
-          <div class="dashboard">
-            <article class="card metric">
-              <p class="tag">Fiabilité à 300 jours</p>
-              <h3>74 %</h3>
-              <p>Valeur de R(t) communiquée pour le système de stockage.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">Fiabilité à 800 jours</p>
-              <h3>34 %</h3>
-              <p>Valeur de R(t) communiquée pour le système de stockage.</p>
-            </article>
-            <article class="card metric">
-              <p class="tag">Remplacement préventif</p>
-              <h3>≈ 675 cycles</h3>
-              <p>Réduction de coût annoncée d’environ 64 %, selon le résumé du projet.</p>
-            </article>
+        <div id="panel-stockage" role="tabpanel" hidden>
+          <div class="grid">
+            <article class="card pad"><p class="tag">Fiabilité à 300 jours</p><h3>74 %</h3><p>Valeur de R(t) communiquée pour le système de stockage.</p></article>
+            <article class="card pad"><p class="tag">Fiabilité à 800 jours</p><h3>34 %</h3><p>Valeur de R(t) communiquée pour le système de stockage.</p></article>
+            <article class="card pad"><p class="tag">Remplacement préventif</p><h3>≈ 675 cycles</h3><p>Réduction de coût annoncée d’environ 64 %, selon le résumé du projet.</p></article>
           </div>
           <p class="notice">Les jours et les cycles sont des unités différentes : vérifiez leur correspondance et les hypothèses dans le rapport.</p>
         </div>
@@ -571,64 +117,38 @@
 
     <section id="projets">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Rapports détaillés</p>
-          <h2>Nos trois projets</h2>
-          <p>Consultez les PDF pour les données, la méthode et l’interprétation complète des résultats.</p>
-        </div>
+        <p class="eyebrow">Rapports détaillés</p>
+        <h2>Nos trois projets</h2>
+        <p>Consultez les PDF pour les données, la méthode et l’interprétation complète des résultats.</p>
 
-        <div class="projects">
-          <article class="card proj">
-            <div class="thumb">
-              <img src="apercu1.png" alt="Aperçu des courbes de durée de vie du système photovoltaïque" loading="lazy">
-            </div>
-            <div class="body">
+        <div class="grid">
+          <article class="card">
+            <div class="thumb"><img src="apercu1.png" alt="Aperçu des courbes de durée de vie du système photovoltaïque"></div>
+            <div class="pad">
               <p class="tag">Projet 1 · Photovoltaïque</p>
               <h3>FMDS d’un système photovoltaïque</h3>
-              <p>
-                Analyse des défaillances d’un onduleur, d’un parc d’onduleurs et du système complet.
-                Le résumé indique une disponibilité de 99,97 %.
-              </p>
-              <div class="foot">
-                <span>Farah · Ameni</span>
-                <a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
-              </div>
+              <p>Analyse des défaillances d’un onduleur, d’un parc d’onduleurs et du système complet. Le résumé indique une disponibilité de 99,97 %.</p>
+              <div class="foot"><span>Farah · Ameni</span><a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
             </div>
           </article>
 
-          <article class="card proj">
-            <div class="thumb">
-              <img src="apercu2.png" alt="Aperçu des analyses de fiabilité de la batterie lithium-ion" loading="lazy">
-            </div>
-            <div class="body">
+          <article class="card">
+            <div class="thumb"><img src="apercu2.png" alt="Aperçu des analyses de fiabilité de la batterie lithium-ion"></div>
+            <div class="pad">
               <p class="tag">Projet 2 · Batterie Li-ion</p>
               <h3>Fiabilité et durée de vie restante</h3>
-              <p>
-                Étude de fiabilité et estimation de la durée de vie restante à partir des données
-                décrites dans le rapport.
-              </p>
-              <div class="foot">
-                <span>Aziz</span>
-                <a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
-              </div>
+              <p>Étude de fiabilité et estimation de la durée de vie restante à partir des données décrites dans le rapport.</p>
+              <div class="foot"><span>Aziz</span><a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
             </div>
           </article>
 
-          <article class="card proj">
-            <div class="thumb">
-              <img src="apercu3.png" alt="Aperçu de la fiabilité du système de stockage" loading="lazy">
-            </div>
-            <div class="body">
+          <article class="card">
+            <div class="thumb"><img src="apercu3.png" alt="Aperçu de la fiabilité du système de stockage"></div>
+            <div class="pad">
               <p class="tag">Projet 3 · Stockage</p>
               <h3>Défaillance d’un système de stockage</h3>
-              <p>
-                Analyse de la fiabilité du système au fil du temps et évaluation d’une stratégie
-                de remplacement préventif.
-              </p>
-              <div class="foot">
-                <span>Ranim · Youssef</span>
-                <a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a>
-              </div>
+              <p>Analyse de la fiabilité du système au fil du temps et évaluation d’une stratégie de remplacement préventif.</p>
+              <div class="foot"><span>Ranim · Youssef</span><a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
             </div>
           </article>
         </div>
@@ -637,45 +157,23 @@
 
     <section id="fmds">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">Glossaire</p>
-          <h2>La FMDS, c’est quoi ?</h2>
-          <p>Quatre notions pour évaluer le fonctionnement et la maintenance d’un équipement.</p>
-        </div>
-
-        <div class="grid4">
-          <article class="card box">
-            <div class="letter">F</div>
-            <h3>Fiabilité</h3>
-            <p>Probabilité qu’un équipement fonctionne sans panne pendant une durée donnée.</p>
-          </article>
-          <article class="card box">
-            <div class="letter">M</div>
-            <h3>Maintenabilité</h3>
-            <p>Facilité et rapidité avec lesquelles l’équipement peut être réparé ou entretenu.</p>
-          </article>
-          <article class="card box">
-            <div class="letter">D</div>
-            <h3>Disponibilité</h3>
-            <p>Part du temps durant laquelle l’équipement est prêt à rendre le service attendu.</p>
-          </article>
-          <article class="card box">
-            <div class="letter">S</div>
-            <h3>Sécurité</h3>
-            <p>Maîtrise des risques pour les personnes, les biens et l’environnement.</p>
-          </article>
+        <p class="eyebrow">Glossaire</p>
+        <h2>La FMDS, c’est quoi ?</h2>
+        <p>Quatre notions pour évaluer le fonctionnement et la maintenance d’un équipement.</p>
+        <div class="grid">
+          <article class="card pad"><div class="letter">F</div><h3>Fiabilité</h3><p>Probabilité qu’un équipement fonctionne sans panne pendant une durée donnée.</p></article>
+          <article class="card pad"><div class="letter">M</div><h3>Maintenabilité</h3><p>Facilité et rapidité avec lesquelles l’équipement peut être réparé ou entretenu.</p></article>
+          <article class="card pad"><div class="letter">D</div><h3>Disponibilité</h3><p>Part du temps durant laquelle l’équipement est prêt à rendre le service attendu.</p></article>
+          <article class="card pad"><div class="letter">S</div><h3>Sécurité</h3><p>Maîtrise des risques pour les personnes, les biens et l’environnement.</p></article>
         </div>
       </div>
     </section>
 
     <section id="equipe">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">ENSIT · Génie électrique</p>
-          <h2>L’équipe</h2>
-          <p>Portfolio numérique — année universitaire 2026–2027.</p>
-        </div>
-
+        <p class="eyebrow">ENSIT · Génie électrique</p>
+        <h2>L’équipe</h2>
+        <p>Portfolio numérique — année universitaire 2026–2027.</p>
         <div class="people">
           <span class="person">Boubaker Ranim</span>
           <span class="person">Mechergui Farah</span>
@@ -692,36 +190,13 @@
   </footer>
 
   <script>
-    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-
-    function selectTab(tab, focus = false) {
-      tabs.forEach((item) => {
-        const selected = item === tab;
-        item.setAttribute("aria-selected", String(selected));
-        item.tabIndex = selected ? 0 : -1;
-      });
-
-      document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
-        panel.hidden = panel.id !== tab.dataset.panel;
-      });
-
-      if (focus) tab.focus();
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => selectTab(tab));
-
-      tab.addEventListener("keydown", (event) => {
-        let nextIndex;
-
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = tabs.length - 1;
-        else return;
-
-        event.preventDefault();
-        selectTab(tabs[nextIndex], true);
+    const tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        document.querySelectorAll('[role="tabpanel"]').forEach((p) => {
+          p.hidden = p.id !== tab.dataset.panel;
+        });
       });
     });
   </script>
