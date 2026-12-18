@@ -3,67 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Indices FMDS et maintenance prédictive : études d'un système photovoltaïque et de batteries, ENSIT 2026-2027.">
-  <title>Portfolio Numérique · ENSIT</title>
+  <meta name="description" content="Maintenance intelligente et stratégies 4.0 : indices FMDS, maintenance prédictive, système photovoltaïque et batteries, ENSIT 2026-2027.">
+  <title>Maintenance intelligente et stratégies 4.0 · ENSIT</title>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Portfolio Numérique · ENSIT">
-  <meta property="og:description" content="Fiabilité, maintenabilité, disponibilité et sécurité : système photovoltaïque et batteries.">
+  <meta property="og:title" content="Maintenance intelligente et stratégies 4.0 · ENSIT">
+  <meta property="og:description" content="Du calcul de fiabilité (FMDS) à la maintenance prédictive : trois études de cas.">
   <meta property="og:image" content="apercu1.png">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∿</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    /* Palette : pour changer de couleur, modifier uniquement ce bloc */
+    :root {
+      --fond: #f0fdf4;
+      --halo: #bbf7d0;
+      --surface: #dcfce7;
+      --bordure: #86efac;
+      --accent-clair: #22c55e;
+      --accent: #15803d;
+      --texte-doux: #166534;
+      --titre: #14532d;
+      --texte: #052e16;
+      --fond-voile: rgba(240, 253, 244, 0.94);
+      --ombre: rgba(20, 83, 45, 0.10);
+      --ombre-forte: rgba(20, 83, 45, 0.25);
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { background: radial-gradient(ellipse at 50% 0%, #fbcfe8 0, transparent 42%), #fdf2f8; color: #500724; font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.65; }
+    body { background: radial-gradient(ellipse at 50% 0%, var(--halo) 0, transparent 42%), var(--fond); color: var(--texte); font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #be185d; outline-offset: 3px; border-radius: 8px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #f9a8d4; background: rgba(253, 242, 248, 0.94); }
+    header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--bordure); background: var(--fond-voile); }
     .bar { display: flex; flex-wrap: wrap; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: #831843; font-weight: 800; }
-    .brand-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ec4899, #f9a8d4); font-size: 1.35rem; }
-    .brand small { display: block; color: #9d174d; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; color: #9d174d; }
-    nav a:hover { color: #be185d; }
-    .nav-cta { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--titre); font-weight: 800; }
+    .brand-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: linear-gradient(135deg, var(--accent-clair), var(--bordure)); font-size: 1.35rem; }
+    .brand small { display: block; color: var(--texte-doux); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; color: var(--texte-doux); }
+    nav a:hover { color: var(--accent); }
+    .nav-cta { padding: 9px 14px; border: 1px solid var(--bordure); border-radius: 12px; }
     .hero { padding: 66px 0 40px; }
-    .eyebrow, .tag { color: #be185d; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-    h1, h2, h3 { color: #831843; line-height: 1.2; }
+    .eyebrow, .tag { color: var(--accent); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1, h2, h3 { color: var(--titre); line-height: 1.2; }
     h1 { max-width: 900px; margin: 12px 0 18px; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -0.05em; }
-    h1 span { color: #be185d; }
+    h1 span { color: var(--accent); }
     h2 { margin: 5px 0 6px; font-size: clamp(1.75rem, 3vw, 2.35rem); }
     h3 { margin: 8px 0 10px; }
-    p { color: #9d174d; }
+    p { color: var(--texte-doux); }
     .lead { max-width: 760px; }
     .team-line { margin-top: 20px; }
     section { padding: 34px 0 48px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
-    .tab { padding: 11px 16px; border: 1px solid #f9a8d4; border-radius: 13px; background: #fce7f3; color: #9d174d; font: inherit; cursor: pointer; }
-    .tab:hover { background: #fbcfe8; }
-    .tab[aria-selected="true"] { background: #be185d; color: #fff; font-weight: 800; }
+    .tab { padding: 11px 16px; border: 1px solid var(--bordure); border-radius: 13px; background: var(--surface); color: var(--texte-doux); font: inherit; cursor: pointer; }
+    .tab:hover { background: var(--halo); }
+    .tab[aria-selected="true"] { background: var(--accent); color: #fff; font-weight: 800; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
-    .card { overflow: hidden; border: 1px solid #f9a8d4; border-radius: 22px; background: #fff; box-shadow: 0 16px 40px rgba(131, 24, 67, 0.10); }
+    .card { overflow: hidden; border: 1px solid var(--bordure); border-radius: 22px; background: #fff; box-shadow: 0 16px 40px var(--ombre); }
     .pad { padding: 22px; }
     .kpi { font-size: 1.6rem; }
-    .notice { margin-top: 16px; padding: 14px 17px; border: 1px solid #f9a8d4; border-radius: 14px; background: #fce7f3; }
+    .notice { margin-top: 16px; padding: 14px 17px; border: 1px solid var(--bordure); border-radius: 14px; background: var(--surface); }
     .notice a { font-weight: 700; text-decoration: underline; }
-    .thumb { display: grid; height: 210px; place-items: center; padding: 18px; background: #fce7f3; }
+    .thumb { display: grid; height: 210px; place-items: center; padding: 18px; background: var(--surface); }
     .thumb img { max-width: 100%; max-height: 174px; height: auto; }
-    .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f9a8d4; color: #9d174d; }
-    .go { color: #be185d; font-weight: 700; }
+    .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--bordure); color: var(--texte-doux); }
+    .go { color: var(--accent); font-weight: 700; }
     .go:hover { text-decoration: underline; }
-    .letter { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #fce7f3; color: #be185d; font-weight: 800; }
+    .letter { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: var(--surface); color: var(--accent); font-weight: 800; }
     .people { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; padding: 0; }
-    .person { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 999px; background: #fff; color: #831843; }
-    .top { position: fixed; right: 20px; bottom: 20px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #be185d; color: #fff; font-weight: 800; box-shadow: 0 8px 20px rgba(131, 24, 67, 0.25); }
-    .top:hover { background: #9d174d; }
-    footer { padding: 26px 0; border-top: 1px solid #f9a8d4; color: #9d174d; text-align: center; }
+    .person { padding: 9px 14px; border: 1px solid var(--bordure); border-radius: 999px; background: #fff; color: var(--titre); }
+    .top { position: fixed; right: 20px; bottom: 20px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; box-shadow: 0 8px 20px var(--ombre-forte); }
+    .top:hover { background: var(--texte-doux); }
+    footer { padding: 26px 0; border-top: 1px solid var(--bordure); color: var(--texte-doux); text-align: center; }
+
+    /* Maintenance intelligente */
+    .table-card { overflow-x: auto; margin-top: 20px; }
+    .table-card table { width: 100%; min-width: 620px; border-collapse: collapse; }
+    .table-card th, .table-card td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--bordure); color: var(--texte-doux); }
+    .table-card th { background: var(--surface); color: var(--titre); font-weight: 800; }
+    .table-card td:first-child { color: var(--titre); font-weight: 700; white-space: nowrap; }
+    .table-card tr:last-child td { border-bottom: 0; }
+    .table-card tr.focus td { background: var(--fond); }
+    .cycle { counter-reset: etape; }
+    .cycle .person::before { counter-increment: etape; content: counter(etape) ". "; color: var(--accent); font-weight: 800; }
   </style>
-      
 </head>
 
 <body>
@@ -75,9 +101,11 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
+        <a href="#intelligente">Stratégies 4.0</a>
         <a href="#tableau">Indicateurs</a>
         <a href="#projets">Projets</a>
-        <a href="#fmds">FMDS</a>
+        <a href="#fmds">Glossaire</a>
+        <a href="#conclusion">Conclusion</a>
         <a class="nav-cta" href="#equipe">Équipe</a>
       </nav>
     </div>
@@ -87,9 +115,104 @@
     <section class="hero" id="accueil">
       <div class="wrap">
         <p class="eyebrow">Fiabilité · Maintenabilité · Disponibilité · Sécurité</p>
-        <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
-        <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. Découvrez les résultats clés et les rapports détaillés.</p>
+        <h1>Maintenance intelligente et <span>stratégies 4.0</span></h1>
+        <p class="lead">Ce portfolio montre comment les indices de fiabilité, maintenabilité, disponibilité et sécurité (FMDS) servent à choisir une stratégie de maintenance, à travers un système photovoltaïque et deux types de batteries.</p>
         <p class="team-line"><strong>Équipe :</strong> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Rebah Youssef</p>
+      </div>
+    </section>
+
+    <section id="intelligente">
+      <div class="wrap">
+        <p class="eyebrow">Maintenance intelligente</p>
+        <h2>Décider quand intervenir, grâce aux données</h2>
+        <p class="lead">
+          La maintenance intelligente s’appuie sur des capteurs, des données et des modèles pour décider
+          quand intervenir sur un équipement. Au lieu de réparer après la panne ou de remplacer à date fixe,
+          on suit l’état réel de l’équipement et on anticipe sa défaillance. Le résultat attendu : moins d’arrêts
+          imprévus, des pièces remplacées au bon moment et des coûts mieux maîtrisés.
+        </p>
+
+        <h3 style="margin-top:40px">Les stratégies de maintenance</h3>
+        <p>Chaque stratégie répond à une question : quand intervenir, et sur quelle information s’appuyer.</p>
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr><th scope="col">Stratégie</th><th scope="col">Principe</th><th scope="col">Avantage</th><th scope="col">Limite</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Corrective</td>
+                <td>On intervient après la panne.</td>
+                <td>Aucun suivi à mettre en place.</td>
+                <td>Arrêts imprévus et réparations coûteuses.</td>
+              </tr>
+              <tr>
+                <td>Préventive systématique</td>
+                <td>On remplace à intervalle fixe, selon le temps ou les cycles.</td>
+                <td>Planification simple.</td>
+                <td>Des pièces saines sont changées trop tôt, d’autres trop tard.</td>
+              </tr>
+              <tr>
+                <td>Conditionnelle</td>
+                <td>On intervient quand une mesure (température, tension, vibration) dépasse un seuil.</td>
+                <td>On agit selon l’état réel.</td>
+                <td>Elle réagit à un seuil mais ne donne pas la date de la panne.</td>
+              </tr>
+              <tr class="focus">
+                <td>Prédictive</td>
+                <td>On estime la durée de vie restante (RUL) avec un modèle statistique ou d’apprentissage.</td>
+                <td>On planifie l’intervention avant la défaillance.</td>
+                <td>Elle exige des données de bonne qualité.</td>
+              </tr>
+              <tr>
+                <td>Prescriptive</td>
+                <td>Le système propose aussi l’action à mener et le meilleur moment.</td>
+                <td>Aide directe à la décision.</td>
+                <td>Encore peu répandue, modèles complexes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:40px">Les technologies de la maintenance 4.0</h3>
+        <div class="grid">
+          <article class="card pad"><h3>Capteurs et IoT</h3><p>Mesurent en continu courant, tension, température ou capacité.</p></article>
+          <article class="card pad"><h3>Collecte et stockage</h3><p>Transmettent les mesures vers une base de données ou une supervision.</p></article>
+          <article class="card pad"><h3>Analyse et IA</h3><p>Modèles de fiabilité (Weibull) et apprentissage automatique pour estimer la RUL.</p></article>
+          <article class="card pad"><h3>Jumeau numérique</h3><p>Modèle virtuel de l’équipement pour simuler son vieillissement.</p></article>
+          <article class="card pad"><h3>GMAO connectée</h3><p>Planifie les interventions et suit les coûts à partir des alertes.</p></article>
+        </div>
+
+        <h3 style="margin-top:32px">Le cycle de la maintenance prédictive</h3>
+        <ol class="people cycle">
+          <li class="person">Mesure</li>
+          <li class="person">Données</li>
+          <li class="person">Modèle (Weibull, RUL)</li>
+          <li class="person">Décision</li>
+          <li class="person">Intervention</li>
+        </ol>
+
+        <h3 style="margin-top:40px">Nos trois projets dans ces stratégies</h3>
+        <div class="grid">
+          <article class="card pad">
+            <p class="tag">Préventive optimisée</p>
+            <h3>Photovoltaïque</h3>
+            <p>L’analyse de fiabilité des onduleurs conduit à un remplacement vers 7,7 ans, avec un coût réduit d’environ 33 %.</p>
+            <div class="foot"><span></span><a class="go" href="#projets">Voir le projet</a></div>
+          </article>
+          <article class="card pad">
+            <p class="tag">Prédictive</p>
+            <h3>Batterie Li-ion</h3>
+            <p>L’estimation de la durée de vie restante (RUL) à partir des données d’essais permet d’anticiper la fin de vie de la batterie.</p>
+            <div class="foot"><span></span><a class="go" href="#projets">Voir le projet</a></div>
+          </article>
+          <article class="card pad">
+            <p class="tag">Comparaison de politiques</p>
+            <h3>Système de stockage</h3>
+            <p>L’étude évalue un remplacement préventif vers 675 cycles, avec une réduction de coût d’environ 64 %.</p>
+            <div class="foot"><span></span><a class="go" href="#projets">Voir le projet</a></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -193,6 +316,46 @@
           <article class="card pad"><h3>Loi de Weibull</h3><p>Modèle statistique des durées de vie. Si β &gt; 1, la panne est due à l’usure.</p></article>
           <article class="card pad"><h3>R(t)</h3><p>Fiabilité : probabilité de fonctionner encore à l’instant t.</p></article>
         </div>
+
+        <h3 style="margin-top:34px">Termes de la maintenance intelligente</h3>
+        <div class="grid">
+          <article class="card pad"><h3>Maintenance conditionnelle</h3><p>Intervention déclenchée quand une mesure de l’état de l’équipement dépasse un seuil.</p></article>
+          <article class="card pad"><h3>Maintenance prédictive</h3><p>Intervention planifiée à partir d’une estimation de la date de défaillance (RUL).</p></article>
+          <article class="card pad"><h3>Maintenance prescriptive</h3><p>Maintenance où le système recommande aussi l’action à mener et le meilleur moment.</p></article>
+          <article class="card pad"><h3>Jumeau numérique</h3><p>Modèle virtuel d’un équipement, alimenté par ses mesures, qui permet de simuler son comportement.</p></article>
+          <article class="card pad"><h3>IoT</h3><p>Internet des objets : capteurs connectés qui envoient leurs mesures en continu.</p></article>
+          <article class="card pad"><h3>GMAO</h3><p>Gestion de la maintenance assistée par ordinateur : logiciel de planification et de suivi des interventions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="conclusion">
+      <div class="wrap">
+        <p class="eyebrow">Conclusion</p>
+        <h2>Ce que montrent nos trois études</h2>
+        <p class="lead">
+          Les modèles de fiabilité permettent de passer d’une maintenance subie à une maintenance décidée sur des données :
+          remplacement préventif optimisé pour les onduleurs, estimation de la durée de vie restante pour la batterie Li-ion
+          et évaluation d’une politique de remplacement pour le stockage.
+        </p>
+        <div class="grid">
+          <article class="card pad">
+            <h3>Limites</h3>
+            <p>Les résultats dépendent de la qualité et de la quantité des données. Les hypothèses de chaque étude sont détaillées dans les rapports PDF.</p>
+          </article>
+          <article class="card pad">
+            <h3>Perspectives</h3>
+            <p>Ajouter des capteurs en ligne, un suivi en temps réel et un jumeau numérique pour passer de la prédiction à la maintenance prescriptive.</p>
+          </article>
+          <article class="card pad">
+            <h3>Sources</h3>
+            <p>
+              <a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Rapport photovoltaïque</a><br>
+              <a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Rapport batterie Li-ion</a> (données de batteries de la NASA)<br>
+              <a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Rapport système de stockage</a>
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -215,7 +378,7 @@
   <a href="#accueil" class="top" aria-label="Retour en haut de la page">↑</a>
 
   <footer>
-    <div class="wrap">Portfolio Numérique · Génie électrique · ENSIT · 2026–2027</div>
+    <div class="wrap">Maintenance intelligente · Génie électrique · ENSIT · 2026–2027</div>
   </footer>
 
   <script>
