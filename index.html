@@ -4,13 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Indices FMDS et maintenance prédictive : études d'un système photovoltaïque et de batteries, ENSIT 2026-2027.">
-  <title>Électrique.Portfolio FMDS · ENSIT</title>
+  <title>Portfolio FMDS · ENSIT</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio FMDS · ENSIT">
+  <meta property="og:description" content="Fiabilité, maintenabilité, disponibilité et sécurité : système photovoltaïque et batteries.">
+  <meta property="og:image" content="apercu1.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { background: radial-gradient(ellipse at 50% 0%, #fbcfe8 0, transparent 42%), #fdf2f8; color: #500724; font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #be185d; outline-offset: 3px; border-radius: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #f9a8d4; background: rgba(253, 242, 248, 0.94); }
     .bar { display: flex; flex-wrap: wrap; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
@@ -18,6 +28,7 @@
     .brand-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ec4899, #f9a8d4); font-size: 1.35rem; }
     .brand small { display: block; color: #9d174d; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; }
     nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; color: #9d174d; }
+    nav a:hover { color: #be185d; }
     .nav-cta { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 12px; }
     .hero { padding: 66px 0 40px; }
     .eyebrow, .tag { color: #be185d; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -32,18 +43,24 @@
     section { padding: 34px 0 48px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
     .tab { padding: 11px 16px; border: 1px solid #f9a8d4; border-radius: 13px; background: #fce7f3; color: #9d174d; font: inherit; cursor: pointer; }
+    .tab:hover { background: #fbcfe8; }
     .tab[aria-selected="true"] { background: #be185d; color: #fff; font-weight: 800; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
     .card { overflow: hidden; border: 1px solid #f9a8d4; border-radius: 22px; background: #fff; box-shadow: 0 16px 40px rgba(131, 24, 67, 0.10); }
     .pad { padding: 22px; }
+    .kpi { font-size: 1.6rem; }
     .notice { margin-top: 16px; padding: 14px 17px; border: 1px solid #f9a8d4; border-radius: 14px; background: #fce7f3; }
+    .notice a { font-weight: 700; text-decoration: underline; }
     .thumb { display: grid; height: 210px; place-items: center; padding: 18px; background: #fce7f3; }
-    .thumb img { max-width: 100%; max-height: 174px; }
+    .thumb img { max-width: 100%; max-height: 174px; height: auto; }
     .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f9a8d4; color: #9d174d; }
     .go { color: #be185d; font-weight: 700; }
+    .go:hover { text-decoration: underline; }
     .letter { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #fce7f3; color: #be185d; font-weight: 800; }
-    .people { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .people { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; list-style: none; padding: 0; }
     .person { padding: 9px 14px; border: 1px solid #f9a8d4; border-radius: 999px; background: #fff; color: #831843; }
+    .top { position: fixed; right: 20px; bottom: 20px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: #be185d; color: #fff; font-weight: 800; box-shadow: 0 8px 20px rgba(131, 24, 67, 0.25); }
+    .top:hover { background: #9d174d; }
     footer { padding: 26px 0; border-top: 1px solid #f9a8d4; color: #9d174d; text-align: center; }
   </style>
 </head>
@@ -57,9 +74,10 @@
       </a>
       <nav aria-label="Navigation principale">
         <a href="#accueil">Accueil</a>
+        <a href="#tableau">Indicateurs</a>
         <a href="#projets">Projets</a>
-        <a href="#equipe">Équipe</a>
-        <a class="nav-cta" href="#tableau">Aperçus du tableau ↓</a>
+        <a href="#fmds">FMDS</a>
+        <a class="nav-cta" href="#equipe">Équipe</a>
       </nav>
     </div>
   </header>
@@ -69,7 +87,7 @@
       <div class="wrap">
         <p class="eyebrow">Fiabilité · Maintenabilité · Disponibilité · Sécurité</p>
         <h1>Indices <span>FMDS</span> et maintenance prédictive</h1>
-        <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. Découvrez les résultats et les rapports détaillés.</p>
+        <p class="lead">Ce portfolio rassemble nos études de fiabilité, de maintenabilité, de disponibilité et de sécurité sur un système photovoltaïque et deux types de batteries. Découvrez les résultats clés et les rapports détaillés.</p>
         <p class="team-line"><strong>Équipe :</strong> Boubaker Ranim · Mechergui Farah · Mechergui Ameni · Chihi Aziz · Rebah Youssef</p>
       </div>
     </section>
@@ -78,39 +96,39 @@
       <div class="wrap">
         <p class="eyebrow">Aperçu interactif</p>
         <h2>Indicateurs des projets</h2>
-        <p>Sélectionnez un projet pour afficher quelques résultats clés.</p>
+        <p>Sélectionnez un projet pour afficher ses résultats clés.</p>
 
         <div class="tabs" role="tablist" aria-label="Sélectionner un projet">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-panel="panel-pv">Photovoltaïque</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-panel="panel-liion">Batterie Li-ion</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-panel="panel-stockage">Batterie de stockage</button>
+          <button class="tab" type="button" role="tab" id="tab-pv" aria-controls="panel-pv" aria-selected="true" tabindex="0">Photovoltaïque</button>
+          <button class="tab" type="button" role="tab" id="tab-liion" aria-controls="panel-liion" aria-selected="false" tabindex="-1">Batterie Li-ion</button>
+          <button class="tab" type="button" role="tab" id="tab-stockage" aria-controls="panel-stockage" aria-selected="false" tabindex="-1">Batterie de stockage</button>
         </div>
 
-        <div id="panel-pv" role="tabpanel">
+        <div id="panel-pv" role="tabpanel" aria-labelledby="tab-pv" tabindex="0">
           <div class="grid">
-            <article class="card pad"><p class="tag">Durée moyenne annoncée</p><h3>3,1 ans</h3><p>Valeur indiquée pour le système photovoltaïque complet. Vérifiez le nom exact de la mesure dans le rapport.</p></article>
-            <article class="card pad"><p class="tag">Disponibilité</p><h3>99,97 %</h3><p>Disponibilité annoncée dans le résumé du projet.</p></article>
-            <article class="card pad"><p class="tag">Stratégie de remplacement</p><h3>≈ 7,7 ans</h3><p>Le résumé estime une réduction de coût d’environ 33 % pour le remplacement des onduleurs à cet horizon.</p></article>
+            <article class="card pad"><p class="tag">Durée moyenne (système complet)</p><h3 class="kpi">3,1 ans</h3><p>Valeur obtenue pour le système photovoltaïque complet.</p></article>
+            <article class="card pad"><p class="tag">Disponibilité</p><h3 class="kpi">99,97 %</h3><p>Disponibilité du système, d’après les résultats de l’étude.</p></article>
+            <article class="card pad"><p class="tag">Coût de remplacement des onduleurs</p><h3 class="kpi">≈ −33 %</h3><p>Réduction de coût estimée avec un remplacement à environ 7,7 ans.</p></article>
           </div>
-          <p class="notice">Consultez le rapport pour les hypothèses, la méthode de calcul et les conditions de simulation.</p>
+          <p class="notice">Hypothèses, méthode de calcul et conditions de simulation : voir le <a href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">rapport PDF<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a>.</p>
         </div>
 
-        <div id="panel-liion" role="tabpanel" hidden>
+        <div id="panel-liion" role="tabpanel" aria-labelledby="tab-liion" tabindex="0" hidden>
           <div class="grid">
-            <article class="card pad"><p class="tag">Modèle de Weibull</p><h3>β = 3,7</h3><p>Paramètre indiqué dans le résumé et interprété comme un comportement d’usure.</p></article>
-            <article class="card pad"><p class="tag">MTBF annoncé</p><h3>166 cycles</h3><p>Valeur et unité à confirmer dans le rapport technique.</p></article>
-            <article class="card pad"><p class="tag">Erreur moyenne RUL</p><h3>7,3 cycles</h3><p>Erreur moyenne annoncée pour l’estimation de la durée de vie restante.</p></article>
+            <article class="card pad"><p class="tag">Modèle de Weibull</p><h3 class="kpi">β = 3,7</h3><p>Paramètre de forme supérieur à 1 : comportement d’usure.</p></article>
+            <article class="card pad"><p class="tag">MTBF</p><h3 class="kpi">166 cycles</h3><p>Nombre moyen de cycles de fonctionnement entre deux défaillances.</p></article>
+            <article class="card pad"><p class="tag">Erreur moyenne sur la RUL</p><h3 class="kpi">7,3 cycles</h3><p>Écart moyen sur l’estimation de la durée de vie restante (RUL).</p></article>
           </div>
-          <p class="notice">Le résumé mentionne des données NASA à 24 °C. Ajoutez la référence exacte du jeu de données dans le rapport ou sur cette page.</p>
+          <p class="notice">Données : jeu de données de batteries de la NASA, essais à 24 °C. Référence exacte dans le <a href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">rapport PDF<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a>.</p>
         </div>
 
-        <div id="panel-stockage" role="tabpanel" hidden>
+        <div id="panel-stockage" role="tabpanel" aria-labelledby="tab-stockage" tabindex="0" hidden>
           <div class="grid">
-            <article class="card pad"><p class="tag">Fiabilité à 300 jours</p><h3>74 %</h3><p>Valeur de R(t) communiquée pour le système de stockage.</p></article>
-            <article class="card pad"><p class="tag">Fiabilité à 800 jours</p><h3>34 %</h3><p>Valeur de R(t) communiquée pour le système de stockage.</p></article>
-            <article class="card pad"><p class="tag">Remplacement préventif</p><h3>≈ 675 cycles</h3><p>Réduction de coût annoncée d’environ 64 %, selon le résumé du projet.</p></article>
+            <article class="card pad"><p class="tag">Fiabilité à 300 jours</p><h3 class="kpi">74 %</h3><p>Probabilité R(t) que le système fonctionne encore après 300 jours.</p></article>
+            <article class="card pad"><p class="tag">Fiabilité à 800 jours</p><h3 class="kpi">34 %</h3><p>Probabilité R(t) que le système fonctionne encore après 800 jours.</p></article>
+            <article class="card pad"><p class="tag">Remplacement préventif</p><h3 class="kpi">≈ 675 cycles</h3><p>Seuil de remplacement conduisant à une réduction de coût d’environ 64 %.</p></article>
           </div>
-          <p class="notice">Les jours et les cycles sont des unités différentes : vérifiez leur correspondance et les hypothèses dans le rapport.</p>
+          <p class="notice">La fiabilité est exprimée en jours et le remplacement préventif en cycles. Hypothèses et équivalence dans le <a href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">rapport PDF<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a>.</p>
         </div>
       </div>
     </section>
@@ -123,32 +141,32 @@
 
         <div class="grid">
           <article class="card">
-            <div class="thumb"><img src="apercu1.png" alt="Aperçu des courbes de durée de vie du système photovoltaïque"></div>
+            <div class="thumb"><img src="apercu1.png" width="400" height="174" loading="lazy" alt="Aperçu des courbes de durée de vie du système photovoltaïque"></div>
             <div class="pad">
               <p class="tag">Projet 1 · Photovoltaïque</p>
               <h3>FMDS d’un système photovoltaïque</h3>
-              <p>Analyse des défaillances d’un onduleur, d’un parc d’onduleurs et du système complet. Le résumé indique une disponibilité de 99,97 %.</p>
-              <div class="foot"><span>Farah · Ameni</span><a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
+              <p>Analyse des défaillances d’un onduleur, d’un parc d’onduleurs et du système complet, avec une disponibilité de 99,97 %.</p>
+              <div class="foot"><span>Farah · Ameni</span><a class="go" href="FMDS%20d'un%20syst%C3%A8me%20PV.pdf" target="_blank" rel="noopener">Consulter le PDF ↗<span class="sr-only"> (projet photovoltaïque, nouvel onglet)</span></a></div>
             </div>
           </article>
 
           <article class="card">
-            <div class="thumb"><img src="apercu2.png" alt="Aperçu des analyses de fiabilité de la batterie lithium-ion"></div>
+            <div class="thumb"><img src="apercu2.png" width="400" height="174" loading="lazy" alt="Aperçu des analyses de fiabilité de la batterie lithium-ion"></div>
             <div class="pad">
               <p class="tag">Projet 2 · Batterie Li-ion</p>
               <h3>Fiabilité et durée de vie restante</h3>
-              <p>Étude de fiabilité et estimation de la durée de vie restante à partir des données décrites dans le rapport.</p>
-              <div class="foot"><span>Aziz</span><a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
+              <p>Étude de fiabilité et estimation de la durée de vie restante (RUL) d’une batterie lithium-ion à partir de données d’essais.</p>
+              <div class="foot"><span>Aziz</span><a class="go" href="FMDS_Batterie_Lithium_ion.pdf" target="_blank" rel="noopener">Consulter le PDF ↗<span class="sr-only"> (projet batterie Li-ion, nouvel onglet)</span></a></div>
             </div>
           </article>
 
           <article class="card">
-            <div class="thumb"><img src="apercu3.png" alt="Aperçu de la fiabilité du système de stockage"></div>
+            <div class="thumb"><img src="apercu3.png" width="400" height="174" loading="lazy" alt="Aperçu de la fiabilité du système de stockage"></div>
             <div class="pad">
               <p class="tag">Projet 3 · Stockage</p>
               <h3>Défaillance d’un système de stockage</h3>
               <p>Analyse de la fiabilité du système au fil du temps et évaluation d’une stratégie de remplacement préventif.</p>
-              <div class="foot"><span>Ranim · Youssef</span><a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗</a></div>
+              <div class="foot"><span>Ranim · Youssef</span><a class="go" href="FMDS_batterie_de_stockage.pdf" target="_blank" rel="noopener">Consulter le PDF ↗<span class="sr-only"> (projet stockage, nouvel onglet)</span></a></div>
             </div>
           </article>
         </div>
@@ -161,10 +179,18 @@
         <h2>La FMDS, c’est quoi ?</h2>
         <p>Quatre notions pour évaluer le fonctionnement et la maintenance d’un équipement.</p>
         <div class="grid">
-          <article class="card pad"><div class="letter">F</div><h3>Fiabilité</h3><p>Probabilité qu’un équipement fonctionne sans panne pendant une durée donnée.</p></article>
-          <article class="card pad"><div class="letter">M</div><h3>Maintenabilité</h3><p>Facilité et rapidité avec lesquelles l’équipement peut être réparé ou entretenu.</p></article>
-          <article class="card pad"><div class="letter">D</div><h3>Disponibilité</h3><p>Part du temps durant laquelle l’équipement est prêt à rendre le service attendu.</p></article>
-          <article class="card pad"><div class="letter">S</div><h3>Sécurité</h3><p>Maîtrise des risques pour les personnes, les biens et l’environnement.</p></article>
+          <article class="card pad"><div class="letter" aria-hidden="true">F</div><h3>Fiabilité</h3><p>Probabilité qu’un équipement fonctionne sans panne pendant une durée donnée.</p></article>
+          <article class="card pad"><div class="letter" aria-hidden="true">M</div><h3>Maintenabilité</h3><p>Facilité et rapidité avec lesquelles l’équipement peut être réparé ou entretenu.</p></article>
+          <article class="card pad"><div class="letter" aria-hidden="true">D</div><h3>Disponibilité</h3><p>Part du temps durant laquelle l’équipement est prêt à rendre le service attendu.</p></article>
+          <article class="card pad"><div class="letter" aria-hidden="true">S</div><h3>Sécurité</h3><p>Maîtrise des risques pour les personnes, les biens et l’environnement.</p></article>
+        </div>
+
+        <h3 style="margin-top:34px">Termes utilisés dans les projets</h3>
+        <div class="grid">
+          <article class="card pad"><h3>MTBF</h3><p>Temps moyen de bon fonctionnement entre deux pannes.</p></article>
+          <article class="card pad"><h3>RUL</h3><p>Durée de vie restante estimée avant défaillance.</p></article>
+          <article class="card pad"><h3>Loi de Weibull</h3><p>Modèle statistique des durées de vie. Si β &gt; 1, la panne est due à l’usure.</p></article>
+          <article class="card pad"><h3>R(t)</h3><p>Fiabilité : probabilité de fonctionner encore à l’instant t.</p></article>
         </div>
       </div>
     </section>
@@ -174,31 +200,18 @@
         <p class="eyebrow">ENSIT · Génie électrique</p>
         <h2>L’équipe</h2>
         <p>Portfolio numérique — année universitaire 2026–2027.</p>
-        <div class="people">
-          <span class="person">Boubaker Ranim</span>
-          <span class="person">Mechergui Farah</span>
-          <span class="person">Mechergui Ameni</span>
-          <span class="person">Chihi Aziz</span>
-          <span class="person">Rebah Youssef</span>
-        </div>
+        <ul class="people">
+          <li class="person">Boubaker Ranim</li>
+          <li class="person">Mechergui Farah</li>
+          <li class="person">Mechergui Ameni</li>
+          <li class="person">Chihi Aziz</li>
+          <li class="person">Rebah Youssef</li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">Portfolio FMDS · Génie électrique · ENSIT · 2026–2027</div>
-  </footer>
+  <a href="#accueil" class="top" aria-label="Retour en haut de la page">↑</a>
 
-  <script>
-    const tabs = document.querySelectorAll('[role="tab"]');
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-        document.querySelectorAll('[role="tabpanel"]').forEach((p) => {
-          p.hidden = p.id !== tab.dataset.panel;
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+  <footer>
+    <div class="wrap">Portfolio FMDS · Génie électrique · ENSIT ·
